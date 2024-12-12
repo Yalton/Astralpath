@@ -1,0 +1,784 @@
+[gd_scene load_steps=3 format=3 uid="uid://cn237e2pvfrnw"]
+
+[ext_resource type="Script" path="res://Scripts/UI/PenanceSystems.gd" id="1_5ubpe"]
+[ext_resource type="PackedScene" uid="uid://b6tdiic6knjv2" path="res://Prefabs/Components/StateMachineComponent.tscn" id="2_epu3l"]
+
+[node name="PenanceSystemsUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5ubpe")
+
+[node name="SubNavWindows" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopWindow" type="HBoxContainer" parent="SubNavWindows"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopContainer" type="VBoxContainer" parent="SubNavWindows/ShopWindow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleContainer" type="HBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Space" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/TitleContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="HeaderContainer" type="PanelContainer" parent="SubNavWindows/ShopWindow/ShopContainer/TitleContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MainHeader" type="Label" parent="SubNavWindows/ShopWindow/ShopContainer/TitleContainer/HeaderContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Item and Equipment Shop"
+horizontal_alignment = 1
+
+[node name="Space2" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/TitleContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="CloseShopButton" type="Button" parent="SubNavWindows/ShopWindow/ShopContainer/TitleContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Close Shop"
+
+[node name="MoneyAmountContainer" type="HBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Space" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/MoneyAmountContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MoneyLabelContainer" type="PanelContainer" parent="SubNavWindows/ShopWindow/ShopContainer/MoneyAmountContainer"]
+layout_mode = 2
+
+[node name="MoneyLabel" type="RichTextLabel" parent="SubNavWindows/ShopWindow/ShopContainer/MoneyAmountContainer/MoneyLabelContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+text = "[center] Lira:  ₺ 100 [/center]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Space2" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/MoneyAmountContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TabMarginBox" type="MarginContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox"]
+layout_mode = 2
+
+[node name="ShopTabContainer" type="TabContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer"]
+custom_minimum_size = Vector2(0, 850)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+tab_alignment = 1
+tab_focus_mode = 1
+
+[node name="Weapons" type="MarginContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Container" type="VBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Weapons"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Weapons/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="Tools" type="MarginContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Container" type="VBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Tools"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Tools/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="Consumable" type="MarginContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Container" type="VBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Consumable"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Consumable/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="Special" type="MarginContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Container" type="VBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Special"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Special/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="Misc" type="MarginContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Container" type="VBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Misc"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopTabContainer/Misc/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="ShopBottomNav" type="PanelContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PageControls" type="HBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Space4" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 18.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 13.04
+
+[node name="Balance_Label" type="RichTextLabel" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 5
+theme_override_font_sizes/normal_font_size = 48
+text = "Shopping Cart : "
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Balance_Label" type="RichTextLabel" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 48
+bbcode_enabled = true
+text = "₺ 0
+"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Space5" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.0
+
+[node name="CenterContainer" type="CenterContainer" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PurchaseButton" type="Button" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls/CenterContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
+text = "Purchase"
+
+[node name="Space" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 10.0
+
+[node name="Label" type="Label" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Page: 1"
+
+[node name="Space2" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Back" type="Button" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
+text = "<- Back"
+
+[node name="Space3" type="Control" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Next" type="Button" parent="SubNavWindows/ShopWindow/ShopContainer/VBoxContainer/TabMarginBox/VBoxContainer/ShopBottomNav/PageControls"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
+text = "Next ->"
+
+[node name="MissionSelect" type="HBoxContainer" parent="SubNavWindows"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContinentSelectContainer" type="VBoxContainer" parent="SubNavWindows/MissionSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="PanelContainer" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Header" type="Label" parent="SubNavWindows/MissionSelect/ContinentSelectContainer/Panel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Continents"
+horizontal_alignment = 1
+
+[node name="Asia_Button" type="Button" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 11
+theme_override_font_sizes/font_size = 40
+text = "Asia"
+
+[node name="Africa_Button" type="Button" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 11
+theme_override_font_sizes/font_size = 40
+text = "Africa"
+
+[node name="North_America_Button" type="Button" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 11
+theme_override_font_sizes/font_size = 40
+text = "North America
+
+"
+
+[node name="South_America_Button" type="Button" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 11
+theme_override_font_sizes/font_size = 40
+text = "South America
+"
+
+[node name="Antarctica_Button" type="Button" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 11
+theme_override_font_sizes/font_size = 40
+text = "Antarctica
+"
+
+[node name="Europe_Button" type="Button" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 11
+theme_override_font_sizes/font_size = 40
+text = "Europe
+"
+
+[node name="Oceania_Button" type="Button" parent="SubNavWindows/MissionSelect/ContinentSelectContainer"]
+layout_mode = 2
+size_flags_vertical = 11
+theme_override_font_sizes/font_size = 40
+text = "Oceania
+"
+
+[node name="MissionInfoContainer" type="VBoxContainer" parent="SubNavWindows/MissionSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="InfoPanel" type="PanelContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="MissionInfo" type="VBoxContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel"]
+layout_mode = 2
+
+[node name="Title_Container" type="VBoxContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/Title_Container"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "(X) Close"
+
+[node name="HeaderMarginContainer" type="MarginContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/Title_Container"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Header" type="RichTextLabel" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/Title_Container/HeaderMarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 48
+bbcode_enabled = true
+text = "[center] Continent [/center] "
+fit_content = true
+
+[node name="HSeparator" type="HSeparator" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/Title_Container"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LocationContainer" type="MarginContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/Title_Container"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LocationLabel" type="Label" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/Title_Container/LocationContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "Location"
+horizontal_alignment = 1
+
+[node name="Space2" type="Control" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="MissionInfoContainer" type="MarginContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="MissionInfoText" type="RichTextLabel" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/MissionInfoContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/normal_font_size = 28
+theme_override_font_sizes/bold_font_size = 28
+theme_override_font_sizes/italics_font_size = 28
+theme_override_font_sizes/bold_italics_font_size = 28
+theme_override_font_sizes/mono_font_size = 28
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+fit_content = true
+scroll_following = true
+
+[node name="RewardsAndDifficultyContainer" type="MarginContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RewardsAndDifficulty" type="RichTextLabel" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/RewardsAndDifficultyContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/normal_font_size = 28
+theme_override_font_sizes/bold_font_size = 28
+theme_override_font_sizes/italics_font_size = 28
+theme_override_font_sizes/bold_italics_font_size = 28
+theme_override_font_sizes/mono_font_size = 28
+bbcode_enabled = true
+text = "
+[ul]
+Difficulty: [color=#FF0000]Hard[/color]
+Payment : [color=#009933]₺ 200[/color]
+Faith Restoration: [color=#ffcc00] 20 [/color]
+[/ul]
+"
+fit_content = true
+scroll_following = true
+
+[node name="Space5" type="HSeparator" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Header2" type="Label" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Deployment Locations"
+horizontal_alignment = 1
+
+[node name="Space3" type="HSeparator" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="MapSelection" type="GridContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+visible = false
+layout_mode = 2
+
+[node name="LeftButton" type="Button" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/MapSelection"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Map 1"
+
+[node name="RightButton" type="Button" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/MapSelection"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Map 2"
+
+[node name="Space4" type="Control" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="BottomButtons" type="HBoxContainer" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo"]
+layout_mode = 2
+
+[node name="LeftButton" type="Button" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/BottomButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Artifact Recovery"
+
+[node name="Space" type="Control" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/BottomButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RightButton" type="Button" parent="SubNavWindows/MissionSelect/MissionInfoContainer/InfoPanel/MissionInfo/BottomButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Cryptid Hunt"
+
+[node name="Control" type="Control" parent="SubNavWindows/MissionSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control2" type="Control" parent="SubNavWindows/MissionSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackContainer" type="VBoxContainer" parent="SubNavWindows/MissionSelect"]
+layout_mode = 2
+
+[node name="BackToMainButton" type="Button" parent="SubNavWindows/MissionSelect/BackContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "<- Back To Main"
+
+[node name="MainNavWindows" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+
+[node name="CenterItems" type="HBoxContainer" parent="MainNavWindows"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="MainNavWindows/CenterItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 20.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainNavWindows/CenterItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="PanelContainer2" type="PanelContainer" parent="MainNavWindows/CenterItems/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MainNavWindows/CenterItems/VBoxContainer/PanelContainer2"]
+layout_mode = 2
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="FaithLabel" type="Label" parent="MainNavWindows/CenterItems/VBoxContainer/PanelContainer2/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Faith"
+horizontal_alignment = 1
+
+[node name="FaithBar" type="ProgressBar" parent="MainNavWindows/CenterItems/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+step = 0.0
+value = 80.0
+rounded = true
+allow_greater = true
+allow_lesser = true
+
+[node name="Control" type="Control" parent="MainNavWindows/CenterItems/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 10.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainNavWindows/CenterItems/VBoxContainer"]
+layout_mode = 2
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="CopyrightLabelContainer" type="PanelContainer" parent="MainNavWindows/CenterItems/VBoxContainer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CopyrightLabel" type="Label" parent="MainNavWindows/CenterItems/VBoxContainer/MarginContainer/CopyrightLabelContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Penance Foundation © "
+horizontal_alignment = 1
+
+[node name="Control2" type="Control" parent="MainNavWindows/CenterItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 20.0
+
+[node name="CornerItems" type="HBoxContainer" parent="MainNavWindows"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftVContainer" type="VBoxContainer" parent="MainNavWindows/CornerItems"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SelectMissionContainer_Margin" type="MarginContainer" parent="MainNavWindows/CornerItems/LeftVContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="SelectMissionButton" type="Button" parent="MainNavWindows/CornerItems/LeftVContainer/SelectMissionContainer_Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = " Select Mission "
+
+[node name="Control" type="Control" parent="MainNavWindows/CornerItems/LeftVContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.0
+
+[node name="DeployingContainer_Margin" type="MarginContainer" parent="MainNavWindows/CornerItems/LeftVContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="DeployingContainer" type="PanelContainer" parent="MainNavWindows/CornerItems/LeftVContainer/DeployingContainer_Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DeployingLabel" type="Label" parent="MainNavWindows/CornerItems/LeftVContainer/DeployingContainer_Margin/DeployingContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Deploying ->"
+horizontal_alignment = 1
+
+[node name="DeployingVBox" type="VBoxContainer" parent="MainNavWindows/CornerItems"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MainNavWindows/CornerItems/DeployingVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 7.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainNavWindows/CornerItems/DeployingVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 10
+
+[node name="DeployingContainer" type="PanelContainer" parent="MainNavWindows/CornerItems/DeployingVBox/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MainNavWindows/CornerItems/DeployingVBox/MarginContainer/DeployingContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="DeployingLocationLabel" type="Label" parent="MainNavWindows/CornerItems/DeployingVBox/MarginContainer/DeployingContainer/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Not Selected"
+horizontal_alignment = 1
+
+[node name="Space" type="Control" parent="MainNavWindows/CornerItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShopDatabaseContainer" type="VBoxContainer" parent="MainNavWindows/CornerItems"]
+layout_mode = 2
+
+[node name="ShopContainer" type="MarginContainer" parent="MainNavWindows/CornerItems/ShopDatabaseContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="ShopButton" type="Button" parent="MainNavWindows/CornerItems/ShopDatabaseContainer/ShopContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = "Shop"
+
+[node name="Control" type="Control" parent="MainNavWindows/CornerItems/ShopDatabaseContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.0
+
+[node name="DatabaseContainer" type="MarginContainer" parent="MainNavWindows/CornerItems/ShopDatabaseContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="DatabaseButton" type="Button" parent="MainNavWindows/CornerItems/ShopDatabaseContainer/DatabaseContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = "  Database  "
+
+[node name="MarginContainer2" type="MarginContainer" parent="MainNavWindows/CornerItems/ShopDatabaseContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="DatabaseButton" type="Button" parent="MainNavWindows/CornerItems/ShopDatabaseContainer/MarginContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = " Database "
+
+[node name="StateMachineComponent" parent="." instance=ExtResource("2_epu3l")]

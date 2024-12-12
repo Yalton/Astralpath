@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cs6y7v6grsh7e"]
+
+[ext_resource type="Script" path="res://Scripts/Components/Sound/DetectableSound.gd" id="1_v4lsd"]
+
+[node name="DetectableSound" type="AudioStreamPlayer3D"]
+script = ExtResource("1_v4lsd")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

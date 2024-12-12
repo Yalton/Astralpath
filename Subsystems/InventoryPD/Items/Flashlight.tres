@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=6 format=3 uid="uid://ckvdkigvwowm5"]
+
+[ext_resource type="Texture2D" uid="uid://heih3rs4r4gt" path="res://Assets/Graphics/ItemIcons/CogitoFlashlight.png" id="1_f43pq"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventoryItemPD.gd" id="2_h6bnx"]
+[ext_resource type="Texture2D" uid="uid://4xstvhrf4r2h" path="res://Assets/Graphics/BatteryIcon.png" id="3_ea2qf"]
+[ext_resource type="AudioStream" uid="uid://npav2p2tk10i" path="res://Assets/Audio/Misc/handleSmallLeather.ogg" id="3_f88a5"]
+[ext_resource type="PackedScene" uid="uid://5r8icl42jumy" path="res://Prefabs/Items/Wieldables/flashlight.tscn" id="5_ty4ey"]
+
+[resource]
+script = ExtResource("2_h6bnx")
+id = 55
+name = "Flashlight"
+category = "Tool"
+description = "Eats batteries like it's its job."
+in_shop = true
+price = 20
+icon = ExtResource("1_f43pq")
+is_stackable = false
+stack_size = 0
+drop_scene = "res://Prefabs/Items/Pickups/Tools/pickup_flashlight.tscn"
+hint_text_on_use = ""
+sound_pickup = ExtResource("3_f88a5")
+is_wieldable = true
+wieldable_scene = ExtResource("5_ty4ey")
+wieldable_data_icon = ExtResource("3_ea2qf")
+no_reload = false
+charge_max = 100.0
+ammo_item_name = "Battery"
+charge_current = 100.0
+wieldable_range = 0.0

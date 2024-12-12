@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=7 format=3 uid="uid://txiu5yxexevm"]
+
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventoryItemPD.gd" id="2_o1rdd"]
+[ext_resource type="Script" path="res://Scripts/Resources/Damage/DamageInfo.gd" id="4_fslcs"]
+[ext_resource type="PackedScene" uid="uid://bb8pm2nk8hwon" path="res://Prefabs/Items/Wieldables/laser_rifle.tscn" id="4_wbhgr"]
+
+[sub_resource type="Resource" id="Resource_3a6pb"]
+metadata/__load_path__ = "res://Assets/Graphics/ItemIcons/Cogito_LaserRifle.png"
+
+[sub_resource type="Resource" id="Resource_vwidx"]
+metadata/__load_path__ = "res://Assets/Audio/Misc/handleSmallLeather.ogg"
+
+[sub_resource type="Resource" id="Resource_3bpod"]
+script = ExtResource("4_fslcs")
+slashing = 0.0
+bludgeoning = 0.0
+force = 0.0
+piercing = 5.0
+cold = 0.0
+fire = 5.0
+lightning = 5.0
+holy = 0.0
+
+[resource]
+script = ExtResource("2_o1rdd")
+id = 121
+name = "Laser Rifle"
+category = "Weapon"
+description = "Goes pew pew pew. Needs Laser Ammo to reload."
+in_shop = true
+price = 55
+icon = SubResource("Resource_3a6pb")
+is_stackable = null
+stack_size = null
+drop_scene = "res://Prefabs/Items/Pickups/Weapons/pickup_laser_rifle.tscn"
+hint_text_on_use = null
+sound_pickup = SubResource("Resource_vwidx")
+is_wieldable = true
+wieldable_scene = ExtResource("4_wbhgr")
+no_reload = null
+charge_max = 100.0
+ammo_item_name = "Laser Ammo"
+charge_current = 100.0
+wieldable_range = 100.0
+wieldable_damage_info = SubResource("Resource_3bpod")

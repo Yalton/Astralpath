@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=5 format=3 uid="uid://c6rpnmo1y1cw5"]
+
+[ext_resource type="Texture2D" uid="uid://bubcgr2q03ert" path="res://Assets/Graphics/ItemIcons/Dart.png" id="1_m1vko"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventoryItemPD.gd" id="1_ub1do"]
+[ext_resource type="AudioStream" uid="uid://npav2p2tk10i" path="res://Assets/Audio/Misc/handleSmallLeather.ogg" id="3_sof2n"]
+[ext_resource type="PackedScene" uid="uid://1vnxo4ya6yjr" path="res://Prefabs/Items/Wieldables/throw_dart.tscn" id="4_dlpol"]
+
+[resource]
+script = ExtResource("1_ub1do")
+id = 150
+name = "Dart"
+category = "Weapon"
+description = ""
+in_shop = true
+price = 10
+icon = ExtResource("1_m1vko")
+is_stackable = true
+stack_size = 5
+drop_scene = "res://Prefabs/Items/Pickups/Weapons/pickup_dart.tscn"
+hint_text_on_use = ""
+sound_pickup = ExtResource("3_sof2n")
+is_wieldable = true
+wieldable_scene = ExtResource("4_dlpol")
+no_reload = true
+charge_max = 1.0
+ammo_item_name = "Dart"
+charge_current = 1.0
+wieldable_range = 10.0

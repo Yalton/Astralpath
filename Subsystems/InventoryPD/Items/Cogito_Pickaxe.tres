@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=7 format=3 uid="uid://s2y3u88qdau3"]
+
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventoryItemPD.gd" id="1_fay77"]
+[ext_resource type="PackedScene" uid="uid://dxxemvynrimqw" path="res://Prefabs/Items/Wieldables/Weapons/pickaxe.tscn" id="4_cgf4o"]
+[ext_resource type="Script" path="res://Scripts/Resources/Damage/DamageInfo.gd" id="4_sw0f1"]
+
+[sub_resource type="Resource" id="Resource_35nh3"]
+metadata/__load_path__ = "res://Assets/Graphics/ItemIcons/Cogito_Pickaxe.png"
+
+[sub_resource type="Resource" id="Resource_gheyk"]
+metadata/__load_path__ = "res://Assets/Audio/Misc/handleSmallLeather.ogg"
+
+[sub_resource type="Resource" id="Resource_fdyyj"]
+script = ExtResource("4_sw0f1")
+slashing = 0.0
+bludgeoning = 4.0
+force = 0.0
+piercing = 6.0
+cold = 0.0
+fire = 0.0
+lightning = 0.0
+holy = 0.0
+
+[resource]
+script = ExtResource("1_fay77")
+id = 122
+name = "Pickaxe"
+category = "Weapon"
+description = "Don't go digging for diamonds now."
+in_shop = true
+price = 30
+icon = SubResource("Resource_35nh3")
+is_stackable = false
+stack_size = 0
+drop_scene = "res://Prefabs/Items/Pickups/Weapons/pickup_pickaxe.tscn"
+hint_text_on_use = ""
+sound_pickup = SubResource("Resource_gheyk")
+is_wieldable = true
+wieldable_scene = ExtResource("4_cgf4o")
+no_reload = true
+charge_max = 1.0
+ammo_item_name = ""
+charge_current = 1.0
+wieldable_range = 5.0
+wieldable_damage_info = SubResource("Resource_fdyyj")

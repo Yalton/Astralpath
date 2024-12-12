@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3 uid="uid://i56vqerwh7nw"]
+
+[ext_resource type="PackedScene" uid="uid://c166xnatiqf27" path="res://Prefabs/Entities/Players/priest_player_and_hud.tscn" id="1_4qsk0"]
+[ext_resource type="PackedScene" uid="uid://p3f16jxrcxdt" path="res://Assets/Models/Environment/Furniture/Old/floorFull.glb" id="2_vo5e5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8o3t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6b0qn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h87sx"]
+size = Vector3(8, 0.1, 8)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Player_Hud" parent="." instance=ExtResource("1_4qsk0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15203, 3.24265)
+
+[node name="Environ" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.14783, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environ"]
+transform = Transform3D(2, 0, 0, 0, 2.825, 0, 0, 0, 2, 0, 2.0152, 3.21704)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environ/StaticBody3D"]
+mesh = SubResource("BoxMesh_d8o3t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environ/StaticBody3D"]
+shape = SubResource("BoxShape3D_6b0qn")
+
+[node name="FloorUnit15" type="StaticBody3D" parent="Environ"]
+transform = Transform3D(10, 0, 0, 0, 0.999984, 0.0558502, 0, -0.00558502, 9.99984, 0, 0.558658, 0)
+collision_layer = 5
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="floorFull" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="floorFull2" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.1, 0)
+
+[node name="floorFull3" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 2)
+
+[node name="floorFull4" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.1, 2)
+
+[node name="floorFull5" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.1, 0)
+
+[node name="floorFull6" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, 0)
+
+[node name="floorFull7" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.1, 2)
+
+[node name="floorFull8" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, 2)
+
+[node name="floorFull9" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.1, 4)
+
+[node name="floorFull10" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, 4)
+
+[node name="floorFull11" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.1, 6)
+
+[node name="floorFull12" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, 6)
+
+[node name="floorFull13" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 4)
+
+[node name="floorFull14" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.1, 4)
+
+[node name="floorFull15" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 6)
+
+[node name="floorFull16" parent="Environ/FloorUnit15" instance=ExtResource("2_vo5e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.1, 6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environ/FloorUnit15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.05, 2)
+shape = SubResource("BoxShape3D_h87sx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environ"]
+transform = Transform3D(1, 0, 0, 0, -0.0146602, 0.999893, 0, -0.999893, -0.0146602, 0, 42.8837, 0)

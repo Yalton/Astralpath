@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3 uid="uid://btgtbes45yp1j"]
+
+[ext_resource type="Script" path="res://Scripts/Environment/Natural/Water/water_collision_handler.gd" id="2_khl0p"]
+[ext_resource type="ArrayOccluder3D" uid="uid://dqc5sbuxh0bn1" path="res://Assets/OcclusionCulling/Prefabs/Water/basic_water_plane.occ" id="3_l7qar"]
+[ext_resource type="Shader" path="res://Assets/Shader/Water/neo_water.gdshader" id="4_8jrro"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x5upw"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xg6sa"]
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_io1vd"]
+invert = true
+in_3d_space = true
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_xg6sa")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0ykdp"]
+noise_type = 3
+fractal_type = 2
+domain_warp_type = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qlhgr"]
+in_3d_space = true
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_0ykdp")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vtv48"]
+frequency = 0.001
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kng1o"]
+seamless = true
+noise = SubResource("FastNoiseLite_vtv48")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3hcn0"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_8jrro")
+shader_parameter/albedo = Color(0, 0.321569, 0.368627, 1)
+shader_parameter/albedo2 = Color(1, 1, 1, 1)
+shader_parameter/metallic = 0.1
+shader_parameter/roughness = 0.2
+shader_parameter/wave_direction = Vector2(2, 0)
+shader_parameter/wave_direction2 = Vector2(0, 1)
+shader_parameter/time_scale = 0.1
+shader_parameter/noise_scale = 15.0
+shader_parameter/height_scale = 0.4
+shader_parameter/color_deep = Color(0.105882, 0.294118, 0.329412, 0.847059)
+shader_parameter/color_shallow = Color(0, 0.552941, 0.65098, 0.501961)
+shader_parameter/beers_law = 1.0
+shader_parameter/depth_offset = -0.75
+shader_parameter/edge_scale = 0.1
+shader_parameter/near = 1.0
+shader_parameter/far = 100.0
+shader_parameter/edge_color = Color(1, 1, 1, 1)
+shader_parameter/wave = SubResource("NoiseTexture2D_kng1o")
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_io1vd")
+shader_parameter/texture_normal2 = SubResource("NoiseTexture2D_qlhgr")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ntba4"]
+material = SubResource("ShaderMaterial_3hcn0")
+size = Vector2(10.1, 10.1)
+subdivide_width = 500
+subdivide_depth = 500
+
+[node name="Water" type="Node3D"]
+physics_interpolation_mode = 2
+
+[node name="CollisionDetection" type="Area3D" parent="."]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.198995, 0)
+collision_layer = 16
+collision_mask = 141
+script = ExtResource("2_khl0p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionDetection"]
+transform = Transform3D(10, 0, -1.50996e-06, 0, 100, 0, 1.50996e-06, 0, 10, 0, -50, 0)
+shape = SubResource("BoxShape3D_x5upw")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="."]
+physics_interpolation_mode = 2
+occluder = ExtResource("3_l7qar")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+physics_interpolation_mode = 2
+mesh = SubResource("PlaneMesh_ntba4")
+
+[node name="Water2" type="MeshInstance3D" parent="."]
+physics_interpolation_mode = 2
+transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0.0204244, -0.016722, 0.0225163)
+mesh = SubResource("PlaneMesh_ntba4")
+
+[connection signal="body_entered" from="CollisionDetection" to="CollisionDetection" method="_on_body_entered"]
+[connection signal="body_exited" from="CollisionDetection" to="CollisionDetection" method="_on_body_exited"]

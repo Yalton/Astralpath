@@ -1,0 +1,120 @@
+[gd_scene load_steps=15 format=3 uid="uid://ciofg0njjmhss"]
+
+[ext_resource type="Script" path="res://Subsystems/WeatherSystem/scripts/WeatherController.gd" id="1_xafcr"]
+[ext_resource type="Script" path="res://Subsystems/WeatherSystem/scripts/SeasonResource.gd" id="2_3gaaw"]
+[ext_resource type="Resource" uid="uid://q0h5svlic252" path="res://Assets/Resources/WeatherSystem/Seasons/default.res" id="2_lycpp"]
+[ext_resource type="Script" path="res://Prefabs/Environment/Ambience/WeatherCloudController.gd" id="8_eu2da"]
+[ext_resource type="PackedScene" uid="uid://byjn5yc1m1okl" path="res://addons/SunshineVolumetricClouds/CloudsPrefab.tscn" id="9_2exsl"]
+[ext_resource type="Shader" path="res://Subsystems/WeatherSystem/shaders/weather_system_sky.gdshader" id="13_kv8wa"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4mo16"]
+fractal_weighted_strength = 0.46
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_46y6b"]
+width = 1024
+height = 1024
+seamless = true
+noise = SubResource("FastNoiseLite_4mo16")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_uvi11"]
+frequency = 0.0014
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3fass"]
+width = 1024
+height = 1024
+seamless = true
+noise = SubResource("FastNoiseLite_uvi11")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qag8u"]
+shader = ExtResource("13_kv8wa")
+shader_parameter/sky_top_color = Color(0.3, 0.5, 0.7, 1)
+shader_parameter/sky_horizon_color = Color(0.65, 0.75, 0.85, 1)
+shader_parameter/sky_curve = 0.15
+shader_parameter/sky_energy = 1.0
+shader_parameter/sky_cover_modulate = Color(1, 1, 1, 1)
+shader_parameter/ground_bottom_color = Color(0.35, 0.65, 0.85, 1)
+shader_parameter/ground_horizon_color = Color(0.65098, 0.745098, 0.847059, 1)
+shader_parameter/ground_curve = 0.0627672
+shader_parameter/ground_energy = 1.0
+shader_parameter/sun_angle_max = 0.523599
+shader_parameter/sun_curve = 0.15
+shader_parameter/cloud_uv_scale = 0.1
+shader_parameter/cloud_uv_scale2 = 0.1
+shader_parameter/small_cloud_cover = 0.5
+shader_parameter/large_cloud_cover = 0.5
+shader_parameter/cloud_inner_colour = Color(0.764706, 0.764706, 0.764706, 1)
+shader_parameter/cloud_outer_colour = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/cloud_direction = Vector2(1, 0)
+shader_parameter/cloud_speed = 0.001
+shader_parameter/cloud_shape_change_speed = 0.01
+shader_parameter/cloud_blend_interpolated = true
+shader_parameter/cloud_texture = SubResource("NoiseTexture2D_46y6b")
+shader_parameter/cloud_texture2 = SubResource("NoiseTexture2D_3fass")
+
+[sub_resource type="Sky" id="Sky_mt480"]
+sky_material = SubResource("ShaderMaterial_qag8u")
+radiance_size = 2
+
+[sub_resource type="Environment" id="Environment_dwe5n"]
+background_mode = 2
+background_intensity = 1.0
+sky = SubResource("Sky_mt480")
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 3
+ssao_enabled = true
+sdfgi_enabled = true
+glow_enabled = true
+glow_intensity = 8.0
+fog_enabled = true
+fog_mode = 1
+fog_sun_scatter = 0.3
+fog_density = 0.7
+fog_sky_affect = 0.0
+fog_depth_begin = 200.0
+fog_depth_end = 400.0
+volumetric_fog_enabled = true
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 8.0
+volumetric_fog_detail_spread = 3.0
+volumetric_fog_sky_affect = 0.0
+adjustment_brightness = 0.85
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ge4l7"]
+dof_blur_far_distance = 200.0
+dof_blur_far_transition = 8192.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 1.0
+dof_blur_amount = 0.01
+
+[node name="Node" type="Node"]
+
+[node name="WeatherController" type="Node" parent="." node_paths=PackedStringArray("world_environment", "directional_light")]
+script = ExtResource("1_xafcr")
+world_environment = NodePath("WorldEnvironment")
+directional_light = NodePath("DirectionalLight3D")
+seasons = Array[ExtResource("2_3gaaw")]([ExtResource("2_lycpp")])
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WeatherController"]
+transform = Transform3D(1, 0, 0, 0, 0.479672, 0.877448, 0, -0.877448, 0.479672, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="WeatherController"]
+environment = SubResource("Environment_dwe5n")
+camera_attributes = SubResource("CameraAttributesPractical_ge4l7")
+
+[node name="WeatherCloudController" type="Node" parent="WeatherController" node_paths=PackedStringArray("weather_controller", "clouds_controller")]
+script = ExtResource("8_eu2da")
+weather_controller = NodePath("..")
+clouds_controller = NodePath("../CloudsSystem")
+
+[node name="CloudsSystem" parent="WeatherController" node_paths=PackedStringArray("sunLight", "worldEnvironment") instance=ExtResource("9_2exsl")]
+sunLight = NodePath("../DirectionalLight3D")
+worldEnvironment = NodePath("../WorldEnvironment")
+cloudsCutoff = 0.1
+globalCloudScale = 9000.0
+baseNoiseScale = 2.0
+detailNoiseScale = 4.0
+overrideAmbientLight = true
+ambientColorDefault = Color(0.601223, 0.601223, 0.601223, 1)
+fogColorDefault = Color(0.518, 0.553, 0.608, 1)

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwdia450tv5sq"]
+
+[ext_resource type="Script" path="res://Scripts/Components/Attributes/AirAttribute.gd" id="1_chuw8"]
+
+[node name="AirAttribute" type="Node"]
+script = ExtResource("1_chuw8")
+depletion_rate = 4.0
+replenish_rate = 6.0
+damage_when_zero = 30.0

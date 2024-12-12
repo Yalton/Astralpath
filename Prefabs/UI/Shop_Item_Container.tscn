@@ -1,0 +1,95 @@
+[gd_scene load_steps=3 format=3 uid="uid://rqtah1r3wu8i"]
+
+[ext_resource type="Script" path="res://Prefabs/UI/Shop_Item_Container.gd" id="1_s7kr7"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bmmw3"]
+size = Vector2(128, 128)
+
+[node name="ItemContainer" type="PanelContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_s7kr7")
+
+[node name="EmptyContainer" type="Control" parent="."]
+visible = false
+custom_minimum_size = Vector2(447, 414)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Container" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ItemTitle" type="Label" parent="Container"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Weapons PlaceholderItem"
+horizontal_alignment = 1
+
+[node name="ItemPrice" type="Label" parent="Container"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "₺ 10"
+horizontal_alignment = 1
+
+[node name="ItemImage" type="TextureRect" parent="Container"]
+layout_direction = 3
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+texture = SubResource("PlaceholderTexture2D_bmmw3")
+stretch_mode = 3
+
+[node name="DescriptionContainer" type="MarginContainer" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="DescriptionLabel" type="Label" parent="Container/DescriptionContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Description for placeholder item; it is good you should absolutely Buy it"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Space" type="Control" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Add_Sub_Items" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Space" type="Control" parent="Container/Add_Sub_Items"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Minus_1" type="Button" parent="Container/Add_Sub_Items"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+text = "-1
+"
+
+[node name="ItemCount" type="Label" parent="Container/Add_Sub_Items"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+
+[node name="Plus_1" type="Button" parent="Container/Add_Sub_Items"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "+1
+"
+
+[node name="Space2" type="Control" parent="Container/Add_Sub_Items"]
+layout_mode = 2
+size_flags_horizontal = 3

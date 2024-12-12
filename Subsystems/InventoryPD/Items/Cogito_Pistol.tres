@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=7 format=3 uid="uid://lc5uq2e6ldah"]
+
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventoryItemPD.gd" id="2_dk2he"]
+[ext_resource type="PackedScene" uid="uid://dgtjml2t3hdvx" path="res://Prefabs/Items/Wieldables/toy_pistol.tscn" id="4_f2ej1"]
+[ext_resource type="Script" path="res://Scripts/Resources/Damage/DamageInfo.gd" id="4_idelb"]
+
+[sub_resource type="Resource" id="Resource_3ngcq"]
+metadata/__load_path__ = "res://Assets/Graphics/ItemIcons/Cogito_Pistol.png"
+
+[sub_resource type="Resource" id="Resource_rhdxo"]
+metadata/__load_path__ = "res://Assets/Audio/Misc/handleSmallLeather.ogg"
+
+[sub_resource type="Resource" id="Resource_smffj"]
+script = ExtResource("4_idelb")
+slashing = 0.0
+bludgeoning = 1.0
+force = 0.0
+piercing = 0.0
+cold = 0.0
+fire = 0.0
+lightning = 0.0
+holy = 0.0
+
+[resource]
+script = ExtResource("2_dk2he")
+id = 124
+name = "Foam Pistol"
+category = "Weapon"
+description = "There's a reason it looks like a toy. Shoots foam bullets."
+in_shop = true
+price = 50
+icon = SubResource("Resource_3ngcq")
+is_stackable = false
+stack_size = 0
+drop_scene = "res://Prefabs/Items/Pickups/Weapons/pickup_pistol.tscn"
+hint_text_on_use = ""
+sound_pickup = SubResource("Resource_rhdxo")
+is_wieldable = true
+wieldable_scene = ExtResource("4_f2ej1")
+no_reload = false
+charge_max = 10.0
+ammo_item_name = "Foam Bullets"
+charge_current = 10.0
+wieldable_range = 10.0
+wieldable_damage_info = SubResource("Resource_smffj")

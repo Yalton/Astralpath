@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" load_steps=5 format=3 uid="uid://bqhbrpnp2tt08"]
+
+[ext_resource type="Texture2D" uid="uid://cxvxq8hy53ih5" path="res://Assets/Graphics/ItemIcons/Cogito_FoamBullets.png" id="1_efcmi"]
+[ext_resource type="Texture2D" uid="uid://cg5knuav7df4o" path="res://Assets/Graphics/HintIcons/Hint_X.png" id="1_p472b"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/AmmoItemPD.gd" id="3_fjkqh"]
+[ext_resource type="AudioStream" uid="uid://npav2p2tk10i" path="res://Assets/Audio/Misc/handleSmallLeather.ogg" id="4_2hhqx"]
+
+[resource]
+script = ExtResource("3_fjkqh")
+reload_amount = 1.0
+id = 120
+name = "Foam Bullets"
+category = "Consumable"
+description = "Very visible but not very dangerous. Have a tendency to vanish."
+in_shop = true
+price = 5
+icon = ExtResource("1_efcmi")
+is_stackable = true
+stack_size = 50
+drop_scene = "res://PrefabScenes/projectile_pistol.tscn"
+hint_icon_on_use = ExtResource("1_p472b")
+hint_text_on_use = "Can't be used by itself."
+sound_pickup = ExtResource("4_2hhqx")
+is_wieldable = true
+no_reload = false
+charge_max = 0.0
+ammo_item_name = ""
+charge_current = 0.0
+wieldable_range = 10.0

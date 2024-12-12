@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://82gpx74p57rh"]
+
+[ext_resource type="Script" path="res://Prefabs/TestScenes/PlayOnLoad.gd" id="1_qji70"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bdqgg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_q4nh5"]
+
+[sub_resource type="Animation" id="Animation_jeq75"]
+resource_name = "TestBox"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.56207, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cxv87"]
+_data = {
+"TestBox": SubResource("Animation_jeq75")
+}
+
+[node name="TestAnimatedBody" type="Node3D"]
+transform = Transform3D(0.695775, 0, 0.71826, 0, 1, 0, -0.71826, 0, 0.695775, 0, 0, 0)
+script = ExtResource("1_qji70")
+
+[node name="AnimatableBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(4.07, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+collision_layer = 5
+collision_mask = 5
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D"]
+shape = SubResource("BoxShape3D_bdqgg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D"]
+mesh = SubResource("BoxMesh_q4nh5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_cxv87")
+}

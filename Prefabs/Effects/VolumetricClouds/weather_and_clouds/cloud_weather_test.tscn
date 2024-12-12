@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxmgnvcyr6r4r"]
+
+[ext_resource type="PackedScene" uid="uid://croxc3ih02m6b" path="res://Prefabs/Effects/VolumetricClouds/basic/camera.tscn" id="1_gg73j"]
+[ext_resource type="PackedScene" uid="uid://ciofg0njjmhss" path="res://Prefabs/Environment/Ambience/weather_and_clouds.tscn" id="2_3whmx"]
+[ext_resource type="Script" path="res://Scripts/Effects/VolumetricClouds/debug.gd" id="6_2yy7y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfr7x"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_avnke"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e0aqa"]
+size = Vector2(10, 10)
+
+[node name="main" type="Node"]
+
+[node name="camera" parent="." instance=ExtResource("1_gg73j")]
+
+[node name="WeatherController" parent="." instance=ExtResource("2_3whmx")]
+
+[node name="debug" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -225.0
+offset_top = 11.0
+offset_right = -14.0
+offset_bottom = 378.0
+grow_horizontal = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+text = "FPS = 100"
+horizontal_alignment = 2
+script = ExtResource("6_2yy7y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_bfr7x")
+mesh = SubResource("SphereMesh_avnke")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("PlaneMesh_e0aqa")
+
+[node name="CloudAnchor" type="Node3D" parent="."]

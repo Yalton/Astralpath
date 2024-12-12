@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://do68m3j5f3bp4"]
+
+[ext_resource type="Script" path="res://Scripts/ItemDelivery.gd" id="1_toajv"]
+
+[node name="ItemDelivery" type="Node3D"]
+script = ExtResource("1_toajv")

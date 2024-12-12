@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://b826qup130sho"]
+
+[ext_resource type="Shader" path="res://Assets/Shader/Holy/protection_orb.gdshader" id="1_l0hov"]
+[ext_resource type="Script" path="res://Scripts/GameObjects/protection_orb.gd" id="1_uvwm4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ugv6g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v2wfy"]
+render_priority = 0
+shader = ExtResource("1_l0hov")
+shader_parameter/shield_color = Color(1, 0.9, 0.4, 1)
+shader_parameter/rim_color = Color(1, 0.95, 0.8, 1)
+shader_parameter/rim_power = 3.0
+shader_parameter/protection_opacity = 0.5
+shader_parameter/noise_scale = 3.0
+shader_parameter/noise_speed = 1.0
+shader_parameter/pulse_speed = 1.0
+shader_parameter/pulse_intensity = 0.2
+shader_parameter/inner_edge_intensity = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_yg7cm"]
+material = SubResource("ShaderMaterial_v2wfy")
+
+[node name="protection_orb" type="Area3D"]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_uvwm4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_ugv6g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_yg7cm")

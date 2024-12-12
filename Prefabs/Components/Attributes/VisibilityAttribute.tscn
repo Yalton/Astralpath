@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://wtf1fqndii2p"]
+
+[ext_resource type="Script" path="res://Scripts/Components/Attributes/VisibilityAttribute.gd" id="1_5371b"]
+[ext_resource type="Texture2D" uid="uid://cm1t4hpploi24" path="res://Assets/Graphics/UiIcons/Ui_Icon_Visibility.png" id="2_f82e1"]
+
+[node name="VisibilityAttribute" type="Node"]
+script = ExtResource("1_5371b")
+attribute_name = "visibility"
+attribute_display_name = "Visibility"
+attribute_color = Color(0, 1, 1, 1)
+attribute_icon = ExtResource("2_f82e1")
+value_max = 10.0

@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://6cqopvvcrshy"]
+
+[ext_resource type="Script" path="res://Scripts/Items/Wieldables/Wieldable_Grenade.gd" id="1_xot5e"]
+[ext_resource type="AnimationLibrary" uid="uid://ddo1rrwrgerw0" path="res://Assets/Animations/Wieldables/Wieldable_Dart.res" id="2_vf7ff"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ohxsl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tm5n"]
+albedo_color = Color(0.188235, 0.188235, 0.188235, 1)
+
+[node name="HeldGrenade" type="Node3D"]
+script = ExtResource("1_xot5e")
+projectile_velocity = 15.0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.365219, 0, -0.153825)
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": ExtResource("2_vf7ff")
+}
+
+[node name="DartMesh" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.3, -0.2, -0.4)
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="DartMesh"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+mesh = SubResource("SphereMesh_ohxsl")
+material = SubResource("StandardMaterial3D_3tm5n")
+
+[node name="Bullet_Point" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.299487, -0.433865, -0.714719)

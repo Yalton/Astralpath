@@ -1,0 +1,123 @@
+[gd_resource type="AnimationNodeBlendTree" load_steps=25 format=3 uid="uid://bt4debjhgqqbm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_48ke7"]
+animation = &"Kick"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kcgsa"]
+animation = &"NeutralPose"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nxtcx"]
+animation = &"Sprint"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ld1ua"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x6m6d"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_df11l"]
+xfade_time = 0.2
+advance_mode = 2
+advance_condition = &"is_sprinting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_up5u6"]
+xfade_time = 0.2
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"is_walking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4d1iy"]
+xfade_time = 0.2
+advance_mode = 2
+advance_condition = &"is_sprinting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vlbo1"]
+xfade_time = 0.2
+advance_mode = 2
+advance_condition = &"is_idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ceejo"]
+xfade_time = 0.2
+advance_mode = 2
+advance_condition = &"is_walking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gju6o"]
+xfade_time = 0.2
+advance_mode = 2
+advance_condition = &"is_idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_yviyj"]
+states/NeutralPose/node = SubResource("AnimationNodeAnimation_kcgsa")
+states/NeutralPose/position = Vector2(375, 100)
+states/Sprint/node = SubResource("AnimationNodeAnimation_nxtcx")
+states/Sprint/position = Vector2(572, 201)
+states/Walk/node = SubResource("AnimationNodeAnimation_ld1ua")
+states/Walk/position = Vector2(572, 50)
+transitions = ["Start", "NeutralPose", SubResource("AnimationNodeStateMachineTransition_x6m6d"), "NeutralPose", "Sprint", SubResource("AnimationNodeStateMachineTransition_df11l"), "Sprint", "Walk", SubResource("AnimationNodeStateMachineTransition_up5u6"), "Walk", "Sprint", SubResource("AnimationNodeStateMachineTransition_4d1iy"), "Walk", "NeutralPose", SubResource("AnimationNodeStateMachineTransition_vlbo1"), "NeutralPose", "Walk", SubResource("AnimationNodeStateMachineTransition_ceejo"), "Sprint", "NeutralPose", SubResource("AnimationNodeStateMachineTransition_gju6o")]
+graph_offset = Vector2(-68, -1)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pnhvu"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w6g5n"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"has_kicked"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qydrr"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_y5gsb"]
+states/End/position = Vector2(1112, 100)
+states/Kick/node = SubResource("AnimationNodeAnimation_48ke7")
+states/Kick/position = Vector2(421, 236)
+states/StandingMovement/node = SubResource("AnimationNodeStateMachine_yviyj")
+states/StandingMovement/position = Vector2(421, 100)
+transitions = ["Start", "StandingMovement", SubResource("AnimationNodeStateMachineTransition_pnhvu"), "StandingMovement", "Kick", SubResource("AnimationNodeStateMachineTransition_w6g5n"), "Kick", "StandingMovement", SubResource("AnimationNodeStateMachineTransition_qydrr")]
+graph_offset = Vector2(-9.4568, 0)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t54cw"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_rdv4t"]
+states/End/position = Vector2(1231, 81)
+states/GroundMovement/node = SubResource("AnimationNodeStateMachine_y5gsb")
+states/GroundMovement/position = Vector2(422.11, 100)
+states/Start/position = Vector2(162, 100)
+transitions = ["Start", "GroundMovement", SubResource("AnimationNodeStateMachineTransition_t54cw")]
+graph_offset = Vector2(-67.8895, -36.1949)
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_pvima"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8y7tj"]
+advance_mode = 2
+advance_condition = &"item_equipped"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fyr3a"]
+advance_mode = 2
+advance_condition = &"item_equipped"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ig3rh"]
+advance_mode = 2
+advance_condition = &"no_item_equipped"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vwd1m"]
+advance_mode = 2
+advance_condition = &"item_equipped"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kfr0d"]
+states/NoItem/node = SubResource("AnimationNodeStateMachine_rdv4t")
+states/NoItem/position = Vector2(549, 209)
+states/Start/position = Vector2(151, 44)
+states/UsingItem/node = SubResource("AnimationNodeStateMachine_pvima")
+states/UsingItem/position = Vector2(549, 29.5638)
+transitions = ["Start", "NoItem", SubResource("AnimationNodeStateMachineTransition_8y7tj"), "Start", "UsingItem", SubResource("AnimationNodeStateMachineTransition_fyr3a"), "UsingItem", "NoItem", SubResource("AnimationNodeStateMachineTransition_ig3rh"), "NoItem", "UsingItem", SubResource("AnimationNodeStateMachineTransition_vwd1m")]
+graph_offset = Vector2(-51, -22.8546)
+
+[resource]
+graph_offset = Vector2(-507.099, -14.5057)
+nodes/MainStateMachine/node = SubResource("AnimationNodeStateMachine_kfr0d")
+nodes/MainStateMachine/position = Vector2(-240, 140)
+node_connections = [&"output", 0, &"MainStateMachine"]

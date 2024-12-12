@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" load_steps=2 format=3 uid="uid://cvupo3p844nh2"]
+
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/AmmoItemPD.gd" id="1_opcg5"]
+
+[resource]
+script = ExtResource("1_opcg5")
+reload_amount = 50
+id = 65
+name = "Laser Ammo"
+category = "Consumable"
+description = ""
+in_shop = true
+price = 15
+is_stackable = false
+stack_size = 0
+drop_scene = ""
+hint_text_on_use = ""
+is_wieldable = true
+no_reload = false
+charge_max = 0.0
+ammo_item_name = ""
+charge_current = 0.0
+wieldable_range = 10.0

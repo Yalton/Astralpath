@@ -1,0 +1,60 @@
+[gd_scene load_steps=19 format=3 uid="uid://cks833d1a2tmp"]
+
+[ext_resource type="Script" path="res://Scripts/GameObjects/GameObject.gd" id="1_5uv6o"]
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Prefabs/Components/Interactions/PickupComponent.tscn" id="2_nj28h"]
+[ext_resource type="Resource" uid="uid://dnaphbuvv74tv" path="res://Assets/Resources/Items/RoadFlare/road_flare_pickup.tres" id="3_pgnhj"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventorySlotPD.gd" id="4_3g0hf"]
+[ext_resource type="PackedScene" uid="uid://m82ivreg3ugd" path="res://Prefabs/Components/ImpactSounds.tscn" id="5_f54gm"]
+[ext_resource type="AudioStream" uid="uid://cl1llyise451u" path="res://Assets/Audio/Impacts/impactGlass_light_000.ogg" id="6_sbu7o"]
+[ext_resource type="AudioStream" uid="uid://c3ruc72xidtx6" path="res://Assets/Audio/Impacts/impactGlass_light_001.ogg" id="7_e1bwc"]
+[ext_resource type="AudioStream" uid="uid://bmy2fw6y1gc42" path="res://Assets/Audio/Impacts/impactGlass_light_002.ogg" id="8_vldkj"]
+[ext_resource type="AudioStream" uid="uid://d31gb8y6dvco0" path="res://Assets/Audio/Impacts/impactGlass_light_003.ogg" id="9_quqq4"]
+[ext_resource type="AudioStream" uid="uid://c0ds3w6ienyuh" path="res://Assets/Audio/Impacts/impactGlass_light_004.ogg" id="10_ucobb"]
+[ext_resource type="AudioStream" uid="uid://brxfaq7a8f88b" path="res://Assets/Audio/Impacts/impactGlass_medium_000.ogg" id="11_565t0"]
+[ext_resource type="AudioStream" uid="uid://clmfb5qvk06lx" path="res://Assets/Audio/Impacts/impactGlass_medium_001.ogg" id="12_a5cep"]
+[ext_resource type="AudioStream" uid="uid://dm0jc0t81prps" path="res://Assets/Audio/Impacts/impactGlass_medium_002.ogg" id="13_trb36"]
+[ext_resource type="AudioStream" uid="uid://d2by8ro32cpp7" path="res://Assets/Audio/Impacts/impactGlass_medium_003.ogg" id="14_87vmh"]
+[ext_resource type="AudioStream" uid="uid://d2nrnx15l5aux" path="res://Assets/Audio/Impacts/impactGlass_medium_004.ogg" id="15_0he0n"]
+[ext_resource type="PackedScene" uid="uid://cio4x05ipvslu" path="res://Prefabs/Components/Interactions/CarryableComponent.tscn" id="16_tuhg1"]
+
+[sub_resource type="Resource" id="Resource_fgqvj"]
+resource_local_to_scene = true
+script = ExtResource("4_3g0hf")
+inventory_item = ExtResource("3_pgnhj")
+quantity = 1
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_35gha"]
+random_pitch = 1.1
+random_volume_offset_db = 3.0
+streams_count = 10
+stream_0/stream = ExtResource("6_sbu7o")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("7_e1bwc")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("8_vldkj")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("9_quqq4")
+stream_3/weight = 1.0
+stream_4/stream = ExtResource("10_ucobb")
+stream_4/weight = 1.0
+stream_5/stream = ExtResource("11_565t0")
+stream_5/weight = 1.0
+stream_6/stream = ExtResource("12_a5cep")
+stream_6/weight = 1.0
+stream_7/stream = ExtResource("13_trb36")
+stream_7/weight = 1.0
+stream_8/stream = ExtResource("14_87vmh")
+stream_8/weight = 1.0
+stream_9/stream = ExtResource("15_0he0n")
+stream_9/weight = 1.0
+
+[node name="TemplatePickupItem" type="RigidBody3D"]
+script = ExtResource("1_5uv6o")
+
+[node name="PickupComponent" parent="." instance=ExtResource("2_nj28h")]
+slot_data = SubResource("Resource_fgqvj")
+
+[node name="ImpactSounds" parent="." instance=ExtResource("5_f54gm")]
+impact_sounds = SubResource("AudioStreamRandomizer_35gha")
+
+[node name="CarryableComponent" parent="." instance=ExtResource("16_tuhg1")]

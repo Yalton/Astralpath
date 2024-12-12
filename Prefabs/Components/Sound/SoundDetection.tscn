@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8vu7dgfdpd4r"]
+
+[ext_resource type="Script" path="res://Scripts/Components/Sound/SoundDetection.gd" id="1_r8eal"]
+
+[node name="SoundDetection" type="Node3D"]
+script = ExtResource("1_r8eal")

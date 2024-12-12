@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="KeyItemPD" load_steps=6 format=3 uid="uid://d4gdqvqsiiqs5"]
+
+[ext_resource type="Texture2D" uid="uid://bttj6m78b6odm" path="res://Assets/Graphics/HintIcons/Hint_Cog.png" id="1_17jgp"]
+[ext_resource type="Texture2D" uid="uid://bsf2bc116o1oi" path="res://Assets/Graphics/ItemIcons/CogitoKey.png" id="1_n8yj5"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/KeyItemPD.gd" id="3_2pl2b"]
+[ext_resource type="AudioStream" uid="uid://btoufmp0rtgi" path="res://Assets/Audio/Misc/beltHandle2.ogg" id="4_7b7vh"]
+[ext_resource type="PackedScene" uid="uid://bx8dab5d8u442" path="res://Prefabs/Items/Wieldables/held_key.tscn" id="5_y2r86"]
+
+[resource]
+script = ExtResource("3_2pl2b")
+discard_after_use = true
+id = 60
+name = "Key"
+category = "Consumable"
+description = "Opens a locked door."
+in_shop = true
+price = 10
+icon = ExtResource("1_n8yj5")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://Prefabs/Items/Pickups/pickup_key.tscn"
+hint_icon_on_use = ExtResource("1_17jgp")
+hint_text_on_use = "This should fit a door around here."
+sound_pickup = ExtResource("4_7b7vh")
+is_wieldable = true
+wieldable_scene = ExtResource("5_y2r86")
+no_reload = true
+charge_max = 0.0
+ammo_item_name = ""
+charge_current = 1.0
+wieldable_range = 0.0

@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3 uid="uid://cj0yaeh3yg7tu"]
+
+[ext_resource type="Script" path="res://Scripts/Components/EntityProperties.gd" id="1_c2uds"]
+[ext_resource type="AudioStream" uid="uid://dfegn5gl7url7" path="res://Assets/Audio/ElementalEffects/524306_bertsz_flame_ignite.ogg" id="2_1flcd"]
+[ext_resource type="AudioStream" uid="uid://bbn01wx1lg812" path="res://Assets/Audio/ElementalEffects/641848_newlocknew_fireburn.ogg" id="3_f6gd1"]
+[ext_resource type="AudioStream" uid="uid://04owaqcwi65d" path="res://Assets/Audio/ElementalEffects/666290_ekrcoaster_water_hot_surface_short.ogg" id="6_n0f07"]
+
+[node name="Properties" type="Node3D"]
+script = ExtResource("1_c2uds")
+bleed_damage = 4
+fire_damage = 5
+toxic_damage = 6
+corrosion_damage = 7
+freeze_damage = 8
+radiation_damage = 10
+freeze_duration = 6.0
+radiation_duration = 3.0
+soft_damage_multiplier = 0.5
+audio_igniting = ExtResource("2_1flcd")
+audio_burning = ExtResource("3_f6gd1")
+audio_extinguishing = ExtResource("6_n0f07")
+
+[node name="FireAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+volume_db = -6.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="WetAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+volume_db = -6.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="ToxicAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+volume_db = -6.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="CorrosionAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+volume_db = -6.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="FreezeAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+volume_db = -6.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="RadiationAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+volume_db = -6.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="FireTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="WetTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="BleedingTimer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+
+[node name="ToxicTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="CorrosionTimer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+
+[node name="FrozenTimer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+
+[node name="RadioactiveTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]

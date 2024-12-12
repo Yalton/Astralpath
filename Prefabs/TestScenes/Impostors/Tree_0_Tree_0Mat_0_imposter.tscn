@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3 uid="uid://dks2uxnmsttdv"]
+
+[ext_resource type="Shader" path="res://addons/Imposter/imposter/materials/shaders/ImpostorShader.gdshader" id="1_u0v0m"]
+[ext_resource type="Texture2D" uid="uid://hqc85dulv2b1" path="res://Prefabs/TestScenes/Impostors/base_Tree_0_Tree_0Mat_0_albedo.png" id="2_widis"]
+[ext_resource type="Texture2D" uid="uid://dcdl7gahj3mer" path="res://Prefabs/TestScenes/Impostors/base_Tree_0_Tree_0Mat_0_depth.png" id="3_xnyp5"]
+[ext_resource type="Texture2D" uid="uid://b68uhtligrnki" path="res://Prefabs/TestScenes/Impostors/base_Tree_0_Tree_0Mat_0_normal.png" id="4_gbfvy"]
+[ext_resource type="Texture2D" uid="uid://clurttlgc14di" path="res://Prefabs/TestScenes/Impostors/base_Tree_0_Tree_0Mat_0_orm.png" id="5_0r301"]
+[ext_resource type="Shader" path="res://addons/Imposter/imposter/materials/shaders/ImpostorShaderShadows.gdshader" id="6_xjb08"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4s6wi"]
+render_priority = 0
+shader = ExtResource("1_u0v0m")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/imposterFrames = Vector2(24, 24)
+shader_parameter/positionOffset = Vector3(1.474, 265.758, 3.21999)
+shader_parameter/isFullSphere = true
+shader_parameter/alpha_clamp = 0.5
+shader_parameter/dither = false
+shader_parameter/scale = 307.043
+shader_parameter/depth_scale = 0.0
+shader_parameter/normalmap_depth = 1.0
+shader_parameter/aabb_max = 153.521
+shader_parameter/imposterTextureAlbedo = ExtResource("2_widis")
+shader_parameter/imposterTextureNormal = ExtResource("4_gbfvy")
+shader_parameter/imposterTextureDepth = ExtResource("3_xnyp5")
+shader_parameter/imposterTextureOrm = ExtResource("5_0r301")
+
+[sub_resource type="QuadMesh" id="QuadMesh_6l3ci"]
+material = SubResource("ShaderMaterial_4s6wi")
+custom_aabb = AABB(-107.676, -265.758, -105.106, 327.45, 1195.91, 324.978)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_px6lq"]
+render_priority = 0
+shader = ExtResource("6_xjb08")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/imposterFrames = Vector2(24, 24)
+shader_parameter/positionOffset = Vector3(1.474, 265.758, 3.21999)
+shader_parameter/isFullSphere = true
+shader_parameter/alpha_clamp = 0.5
+shader_parameter/scale = 307.043
+shader_parameter/depth_scale = 0.0
+shader_parameter/aabb_max = -153.521
+shader_parameter/imposterTextureAlbedo = ExtResource("2_widis")
+
+[sub_resource type="QuadMesh" id="QuadMesh_6jb6o"]
+material = SubResource("ShaderMaterial_px6lq")
+custom_aabb = AABB(-107.676, -265.758, -105.106, 327.45, 1195.91, 324.978)
+
+[node name="Impostor" type="Node3D"]
+
+[node name="mesh-impostor" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_6l3ci")
+
+[node name="shadow-impostor" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = SubResource("QuadMesh_6jb6o")

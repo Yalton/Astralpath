@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://croxc3ih02m6b"]
+
+[node name="camera" type="Camera3D"]
+current = true
+near = 0.01
+far = 20000.0

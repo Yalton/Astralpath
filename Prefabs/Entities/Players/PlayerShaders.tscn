@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://bf3yfhxdjiybv"]
+
+[ext_resource type="Shader" path="res://Assets/Shader/PlayerShaders/water_vision.gdshader" id="1_xlm5v"]
+[ext_resource type="Script" path="res://Scripts/Entities/Player/player_shaders.gd" id="1_yvixf"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8ap5k"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r4las"]
+seamless = true
+seamless_blend_skirt = 1.0
+as_normal_map = true
+noise = SubResource("FastNoiseLite_8ap5k")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_uwsey"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pjsmr"]
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_uwsey")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4n430"]
+shader = ExtResource("1_xlm5v")
+shader_parameter/albedo = Color(0.0599131, 0.559128, 0.747056, 0.27451)
+shader_parameter/albedo_fresnel = Color(0.0588235, 0.560784, 0.745098, 0.27451)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/transparency = 0.95
+shader_parameter/wave_direction = Vector2(2, 0)
+shader_parameter/wave_direction2 = Vector2(0, 1)
+shader_parameter/time_scale = 0.022
+shader_parameter/noise_speed = 0.1
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_r4las")
+shader_parameter/texture_normal2 = SubResource("NoiseTexture2D_pjsmr")
+
+[node name="PlayerShaders" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("1_yvixf")
+
+[node name="UnderwaterVision" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_4n430")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

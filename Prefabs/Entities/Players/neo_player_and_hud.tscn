@@ -1,0 +1,33 @@
+[gd_scene load_steps=9 format=3 uid="uid://d23m688hsk1xy"]
+
+[ext_resource type="PackedScene" uid="uid://cc2am4hhmjemt" path="res://Prefabs/Entities/Players/neo_player.tscn" id="1_ba3nj"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/InventoryPD.gd" id="2_bd2ew"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventorySlotPD.gd" id="2_vtp18"]
+[ext_resource type="PackedScene" uid="uid://bf3yfhxdjiybv" path="res://Prefabs/Entities/Players/PlayerShaders.tscn" id="3_vmr3w"]
+[ext_resource type="PackedScene" uid="uid://0c32kepv0ahx" path="res://Prefabs/Entities/Players/Player_HUD.tscn" id="4_rnbwo"]
+[ext_resource type="PackedScene" uid="uid://dkie3md1cmsip" path="res://Subsystems/EasyMenus/Scenes/PauseMenu.tscn" id="5_rbvwg"]
+[ext_resource type="PackedScene" uid="uid://coach04qk0px6" path="res://Prefabs/Entities/Players/DevConsole.tscn" id="6_2jbpa"]
+
+[sub_resource type="Resource" id="Resource_0i5yh"]
+script = ExtResource("2_bd2ew")
+inventory_slots = Array[ExtResource("2_vtp18")]([null, null, null, null, null])
+
+[node name="Player_Hud" type="Node3D"]
+physics_interpolation_mode = 2
+
+[node name="NeoPlayer" parent="." node_paths=PackedStringArray("player_shader_controller", "dev_console") instance=ExtResource("1_ba3nj")]
+inventory_data = SubResource("Resource_0i5yh")
+pause_menu = NodePath("../PauseMenu")
+player_hud = NodePath("../Player_HUD")
+player_shader_controller = NodePath("../PlayerShaders")
+dev_console = NodePath("../DevConsole")
+
+[node name="PlayerShaders" parent="." instance=ExtResource("3_vmr3w")]
+
+[node name="Player_HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_rnbwo")]
+player = NodePath("../NeoPlayer")
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_rbvwg")]
+
+[node name="DevConsole" parent="." node_paths=PackedStringArray("player_ref") instance=ExtResource("6_2jbpa")]
+player_ref = NodePath("../NeoPlayer")

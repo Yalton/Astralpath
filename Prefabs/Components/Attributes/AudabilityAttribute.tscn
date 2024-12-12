@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://c13u876878gjw"]
+
+[ext_resource type="Script" path="res://Scripts/Components/Attributes/AudabilityAttribute.gd" id="1_0e2hw"]
+[ext_resource type="PackedScene" uid="uid://b8vu7dgfdpd4r" path="res://Prefabs/Components/Sound/SoundDetection.tscn" id="2_ongjd"]
+[ext_resource type="Texture2D" uid="uid://06vf1im5o5pe" path="res://Logo.png" id="2_rpc1o"]
+
+[node name="AudabilityAttribute" type="Node3D" node_paths=PackedStringArray("sound_detection")]
+script = ExtResource("1_0e2hw")
+sound_detection = NodePath("SoundDetection")
+attribute_name = "audability"
+attribute_display_name = "Audability"
+attribute_color = Color(0.52549, 0.290196, 0.717647, 1)
+attribute_icon = ExtResource("2_rpc1o")
+value_start = 100.0
+
+[node name="SoundDetection" parent="." instance=ExtResource("2_ongjd")]
+
+[node name="AudabilityReset" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="sound_detected" from="SoundDetection" to="." method="_on_sound_detection_sound_detected"]

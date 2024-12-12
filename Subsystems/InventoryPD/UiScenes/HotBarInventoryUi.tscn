@@ -1,0 +1,120 @@
+[gd_scene load_steps=7 format=3 uid="uid://bf2qmquc7ys81"]
+
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/UiScenes/hot_bar_inventory.gd" id="1_n3e45"]
+[ext_resource type="PackedScene" uid="uid://btf6bmlgtfk1b" path="res://Prefabs/Components/DynamicInputIcon.tscn" id="2_3uq22"]
+[ext_resource type="Texture2D" uid="uid://v5n8ollqt3qt" path="res://Assets/Graphics/InputIcons/Gamepad/DPad_Left.png" id="3_8epye"]
+[ext_resource type="Texture2D" uid="uid://ebik12lcrif" path="res://Assets/Graphics/InputIcons/Gamepad/DPad_Uppng.png" id="4_pvd8o"]
+[ext_resource type="Texture2D" uid="uid://c2bynu0pq88st" path="res://Assets/Graphics/InputIcons/Gamepad/DPad_Down.png" id="5_qpa0n"]
+[ext_resource type="Texture2D" uid="uid://cv0phb0f2xlns" path="res://Assets/Graphics/InputIcons/Gamepad/DPad_Right.png" id="6_8kev5"]
+
+[node name="HotBarInventory" type="PanelContainer"]
+offset_right = 160.0
+offset_bottom = 48.0
+script = ExtResource("1_n3e45")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="TopRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 46
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DynamicInputIcon" parent="MarginContainer/VBoxContainer/BottomRow/MarginContainer" instance=ExtResource("2_3uq22")]
+position = Vector2(15, 15)
+scale = Vector2(0.3, 0.3)
+action_name = "quickslot_1"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DynamicInputIcon" parent="MarginContainer/VBoxContainer/BottomRow/MarginContainer2" instance=ExtResource("2_3uq22")]
+position = Vector2(15, 15)
+scale = Vector2(0.3, 0.3)
+action_name = "quickslot_2"
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DynamicInputIcon" parent="MarginContainer/VBoxContainer/BottomRow/MarginContainer3" instance=ExtResource("2_3uq22")]
+position = Vector2(15, 15)
+scale = Vector2(0.3, 0.3)
+action_name = "quickslot_3"
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DynamicInputIcon" parent="MarginContainer/VBoxContainer/BottomRow/MarginContainer4" instance=ExtResource("2_3uq22")]
+position = Vector2(15, 15)
+scale = Vector2(0.3, 0.3)
+action_name = "quickslot_4"
+
+[node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DynamicInputIcon" parent="MarginContainer/VBoxContainer/BottomRow/MarginContainer5" instance=ExtResource("2_3uq22")]
+position = Vector2(15, 15)
+scale = Vector2(0.3, 0.3)
+action_name = "quickslot_5"
+
+[node name="Button1" type="TextureRect" parent="MarginContainer/VBoxContainer/BottomRow"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_8epye")
+expand_mode = 5
+
+[node name="Button2" type="TextureRect" parent="MarginContainer/VBoxContainer/BottomRow"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("4_pvd8o")
+expand_mode = 5
+
+[node name="Button3" type="TextureRect" parent="MarginContainer/VBoxContainer/BottomRow"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("5_qpa0n")
+expand_mode = 5
+
+[node name="Button4" type="TextureRect" parent="MarginContainer/VBoxContainer/BottomRow"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("6_8kev5")
+expand_mode = 5

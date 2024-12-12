@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://cv518p6ghrnnc"]
+
+[ext_resource type="AnimationLibrary" uid="uid://brwisetimpi05" path="res://Assets/Animations/Wieldables/HealthPotion.res" id="1_t4f7e"]
+[ext_resource type="Script" path="res://Scripts/Items/Placeables/PlaceableItem.gd" id="1_x75rs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2moos"]
+albedo_color = Color(3, 0, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onhbd"]
+
+[node name="HeldTestBox" type="Node3D" node_paths=PackedStringArray("preview_mesh", "raycast", "wieldable_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.290403, -0.233111, -0.804318)
+script = ExtResource("1_x75rs")
+preview_mesh = NodePath("PreviewMesh")
+raycast = NodePath("RayCast3D")
+wieldable_mesh = NodePath("BoxMesh")
+
+[node name="BoxMesh" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0836819, -0.2, -0.4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BoxMesh"]
+transform = Transform3D(0.5, 0, 0, 0, 0.2, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_2moos")
+mesh = SubResource("BoxMesh_onhbd")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"HealthPotion": ExtResource("1_t4f7e")
+}
+
+[node name="Bullet_Point" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13414, -0.13, -0.70696)
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1.91069e-15, 1.31134e-07, 1, 1, -1.31134e-07, 0, 4.37114e-08, 3, -4.37114e-08, 0.144083, -0.13, -0.648419)
+
+[node name="PreviewMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.2, 0, 0, 0, 0.5, 0, 0, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_2moos")
+mesh = SubResource("BoxMesh_onhbd")

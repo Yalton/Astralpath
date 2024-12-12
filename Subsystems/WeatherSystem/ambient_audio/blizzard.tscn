@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dnqqlocn3qh4r"]
+
+[ext_resource type="AudioStream" uid="uid://b3wxolwsjeo5l" path="res://Assets/Audio/Ambience/weather/windyNoise.ogg" id="1_2r5d2"]
+
+[node name="windy" type="AudioStreamPlayer"]
+stream = ExtResource("1_2r5d2")
+bus = &"Ambience"

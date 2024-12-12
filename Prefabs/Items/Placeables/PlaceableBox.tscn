@@ -1,0 +1,37 @@
+[gd_scene load_steps=9 format=3 uid="uid://b1r8q4gom0scw"]
+
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Prefabs/Components/Interactions/PickupComponent.tscn" id="1_4owp5"]
+[ext_resource type="Script" path="res://Scripts/GameObjects/GameObject.gd" id="1_r36d6"]
+[ext_resource type="Resource" uid="uid://cqivv1mg3fqg" path="res://Subsystems/InventoryPD/Items/pickup_box.tres" id="3_ocx41"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventorySlotPD.gd" id="4_tvrcb"]
+
+[sub_resource type="Resource" id="Resource_wif55"]
+resource_local_to_scene = true
+script = ExtResource("4_tvrcb")
+inventory_item = ExtResource("3_ocx41")
+quantity = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usmun"]
+albedo_color = Color(3, 0, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bb833"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_igh5m"]
+
+[node name="PlaceableBox" type="StaticBody3D"]
+collision_layer = 11
+collision_mask = 11
+script = ExtResource("1_r36d6")
+
+[node name="PickupComponent" parent="." instance=ExtResource("1_4owp5")]
+slot_data = SubResource("Resource_wif55")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.2, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_usmun")
+mesh = SubResource("BoxMesh_bb833")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.2, 0, 0, 0, 0.5, 0.0420394, 0.0247354, -0.00639772)
+shape = SubResource("BoxShape3D_igh5m")

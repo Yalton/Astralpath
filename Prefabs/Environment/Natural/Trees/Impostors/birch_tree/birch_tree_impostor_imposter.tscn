@@ -1,0 +1,37 @@
+[gd_scene load_steps=8 format=3 uid="uid://qh685vexiudt"]
+
+[ext_resource type="Shader" path="res://addons/Imposter/imposter/materials/shaders/ImpostorShader.gdshader" id="1_3yqqn"]
+[ext_resource type="Texture2D" uid="uid://chq1dyyu3vk3n" path="res://Prefabs/Environment/Natural/Trees/Impostors/birch_tree/base_birch_tree_impostor_albedo.png" id="2_5uare"]
+[ext_resource type="Texture2D" uid="uid://flvracyxbipf" path="res://Prefabs/Environment/Natural/Trees/Impostors/birch_tree/base_birch_tree_impostor_depth.png" id="3_pwtar"]
+[ext_resource type="Texture2D" uid="uid://c6y0bm7dvyca6" path="res://Prefabs/Environment/Natural/Trees/Impostors/birch_tree/base_birch_tree_impostor_normal.png" id="4_lolt0"]
+[ext_resource type="Texture2D" uid="uid://cvix5usqihgmn" path="res://Prefabs/Environment/Natural/Trees/Impostors/birch_tree/base_birch_tree_impostor_orm.png" id="5_l1i4f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cy1pd"]
+render_priority = 0
+shader = ExtResource("1_3yqqn")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/imposterFrames = Vector2(16, 16)
+shader_parameter/positionOffset = Vector3(6.13049, 407.848, -4.8385)
+shader_parameter/isFullSphere = true
+shader_parameter/alpha_clamp = 0.5
+shader_parameter/dither = false
+shader_parameter/scale = 536.832
+shader_parameter/depth_scale = 0.0
+shader_parameter/normalmap_depth = 1.0
+shader_parameter/aabb_max = 268.416
+shader_parameter/imposterTextureAlbedo = ExtResource("2_5uare")
+shader_parameter/imposterTextureNormal = ExtResource("4_lolt0")
+shader_parameter/imposterTextureDepth = ExtResource("3_pwtar")
+shader_parameter/imposterTextureOrm = ExtResource("5_l1i4f")
+
+[sub_resource type="QuadMesh" id="QuadMesh_4cedm"]
+material = SubResource("ShaderMaterial_cy1pd")
+custom_aabb = AABB(-266.854, -407.865, -222.358, 818.953, 1835.37, 652.558)
+
+[node name="Impostor" type="Node3D"]
+
+[node name="mesh-impostor" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_4cedm")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://p327jlywyjn1"]
+
+[ext_resource type="Script" path="res://Scripts/Components/NavigationComponent.gd" id="1_pywya"]
+
+[node name="NavigationComponent" type="Node3D"]
+script = ExtResource("1_pywya")

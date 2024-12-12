@@ -1,0 +1,191 @@
+[gd_scene load_steps=32 format=3 uid="uid://kicjwmh02uwf"]
+
+[ext_resource type="Script" path="res://Scripts/Entities/Player/player.gd" id="1_wkneb"]
+[ext_resource type="Resource" uid="uid://gf3tnftaukdl" path="res://Assets/Resources/Inventories/InitialPlayerInventory.tres" id="2_am07f"]
+[ext_resource type="PackedScene" uid="uid://cqgg1nng0vvbh" path="res://Prefabs/Components/Attributes/HealthAttribute.tscn" id="4_h403b"]
+[ext_resource type="AudioStream" uid="uid://ba8gpptnnapyh" path="res://Assets/Audio/Misc/cloth2.ogg" id="4_r4ggn"]
+[ext_resource type="PackedScene" uid="uid://ce7bjv28uakxl" path="res://Prefabs/Components/Attributes/StaminaAttribute.tscn" id="5_dmlhq"]
+[ext_resource type="PackedScene" uid="uid://wtf1fqndii2p" path="res://Prefabs/Components/Attributes/VisibilityAttribute.tscn" id="6_kao4w"]
+[ext_resource type="PackedScene" uid="uid://cetc123v5gnff" path="res://Prefabs/Components/Attributes/SanityAttribute.tscn" id="7_toa7v"]
+[ext_resource type="PackedScene" uid="uid://k28yrbg3k3pw" path="res://Prefabs/Components/HitboxHurtbox/HurtboxComponent.tscn" id="9_amj7h"]
+[ext_resource type="PackedScene" uid="uid://cj0yaeh3yg7tu" path="res://Prefabs/Components/Properties.tscn" id="10_2pqnw"]
+[ext_resource type="PackedScene" uid="uid://dwdia450tv5sq" path="res://Prefabs/Components/Attributes/AirAttribute.tscn" id="10_5t54r"]
+[ext_resource type="Script" path="res://Scripts/Entities/Player/interaction_raycast.gd" id="10_eek5e"]
+[ext_resource type="PackedScene" uid="uid://c13u876878gjw" path="res://Prefabs/Components/Attributes/AudabilityAttribute.tscn" id="10_xgwas"]
+[ext_resource type="Texture2D" uid="uid://06vf1im5o5pe" path="res://Logo.png" id="11_euia3"]
+[ext_resource type="PackedScene" uid="uid://dy3tudla5p2nc" path="res://Prefabs/Entities/Players/PlayerInteractionComponent.tscn" id="11_khnj8"]
+[ext_resource type="PackedScene" uid="uid://cir5vnhhvdwjm" path="res://Prefabs/Entities/Players/player_kick.tscn" id="11_y5yho"]
+[ext_resource type="AnimationLibrary" uid="uid://cdchpsv104er2" path="res://Assets/Animations/Player/player_eyes.tres" id="12_rby08"]
+[ext_resource type="AudioStream" uid="uid://b7wmxwvtbpfu1" path="res://Assets/Audio/537275__laughingfish78__dirt-sliding.ogg" id="13_jr246"]
+[ext_resource type="AudioStream" uid="uid://up2hfhgq1qx6" path="res://Assets/Audio/Footsteps/footstep00.ogg" id="16_exr6y"]
+[ext_resource type="AudioStream" uid="uid://crj07wq4oocwi" path="res://Assets/Audio/Footsteps/footstep01.ogg" id="17_b0soh"]
+[ext_resource type="AudioStream" uid="uid://dewyukd562k37" path="res://Assets/Audio/Footsteps/footstep02.ogg" id="18_xv7sq"]
+[ext_resource type="AudioStream" uid="uid://c5kfw4o57foju" path="res://Assets/Audio/Footsteps/footstep03.ogg" id="19_c4p67"]
+[ext_resource type="AudioStream" uid="uid://b4mt1tuxo2144" path="res://Assets/Audio/Footsteps/footstep04.ogg" id="20_siwvh"]
+[ext_resource type="Script" path="res://Subsystems/DynamicFootstepSystem/Scripts/footstep_surface_detector.gd" id="21_0hywu"]
+[ext_resource type="AudioStream" uid="uid://dc03jiw2a6y3j" path="res://Subsystems/DynamicFootstepSystem/FootstepProfiles/generic_footstep_profile.tres" id="22_ky7x6"]
+[ext_resource type="Resource" uid="uid://ca0q2t6w08ubh" path="res://Subsystems/DynamicFootstepSystem/FootstepMaterialLibrary/sample_footstep_material_library.tres" id="23_0dmwv"]
+[ext_resource type="Script" path="res://Scripts/Components/Sound/DetectableSound.gd" id="25_t4upn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upfg7"]
+albedo_color = Color(0.0465919, 0.649361, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bx8sp"]
+material = SubResource("StandardMaterial3D_upfg7")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvi11"]
+size = Vector3(0.7, 1.6, 0.7)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fgxde"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_af0lu"]
+streams_count = 5
+stream_0/stream = ExtResource("16_exr6y")
+stream_1/stream = ExtResource("17_b0soh")
+stream_2/stream = ExtResource("18_xv7sq")
+stream_3/stream = ExtResource("19_c4p67")
+stream_4/stream = ExtResource("20_siwvh")
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("player_kick_component") groups=["Player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_layer = 4
+collision_mask = 149
+script = ExtResource("1_wkneb")
+inventory_data = ExtResource("2_am07f")
+player_kick_component = NodePath("Neck/Head/Eyes/Camera/PlayerKick")
+slide_sound = ExtResource("13_jr246")
+HEADBOBBLE = 1
+STEP_MAX_SLOPE_DEGREE = 1.0
+fall_damage = 10
+jump_sound = ExtResource("4_r4ggn")
+JUMP_VELOCITY = 10.0
+WALKING_SPEED = 5.0
+SPRINTING_SPEED = 8.0
+swim_speed = 3.0
+
+[node name="VisibilityAttribute" parent="." instance=ExtResource("6_kao4w")]
+
+[node name="SanityAttribute" parent="." instance=ExtResource("7_toa7v")]
+decay_in_darkness = false
+
+[node name="StaminaAttribute" parent="." instance=ExtResource("5_dmlhq")]
+
+[node name="HealthAttribute" parent="." instance=ExtResource("4_h403b")]
+value_max = 1000.0
+value_start = 1000.0
+
+[node name="HitboxComponent" parent="." node_paths=PackedStringArray("health_attribute") instance=ExtResource("9_amj7h")]
+health_attribute = NodePath("../HealthAttribute")
+
+[node name="AirAttribute" parent="." instance=ExtResource("10_5t54r")]
+depletion_rate = 10.0
+replenish_rate = 20.0
+attribute_name = "air"
+attribute_display_name = "Air"
+attribute_color = Color(5.96821e-06, 0.656338, 0.897996, 1)
+attribute_icon = ExtResource("11_euia3")
+value_max = 100.0
+value_start = 100.0
+
+[node name="AudabilityAttribute" parent="." instance=ExtResource("10_xgwas")]
+
+[node name="CogitoProperties" parent="." instance=ExtResource("10_2pqnw")]
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_bx8sp")
+
+[node name="WaterCollisionMesh" type="MeshInstance3D" parent="."]
+visible = false
+layers = 524288
+mesh = SubResource("CapsuleMesh_bx8sp")
+
+[node name="PlayerInteractionComponent" parent="." node_paths=PackedStringArray("interaction_raycast", "ui_interaction_raycast", "wieldable_container") instance=ExtResource("11_khnj8")]
+interaction_raycast = NodePath("../Neck/Head/Eyes/Camera/InteractionRaycast")
+ui_interaction_raycast = NodePath("../Neck/Head/Eyes/Camera/UI_Interaction_Raycast")
+wieldable_container = NodePath("../Neck/Head/Wieldables")
+
+[node name="StandingCollisionShape" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_bvi11")
+
+[node name="CrouchingCollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+shape = SubResource("CapsuleShape3D_fgxde")
+disabled = true
+
+[node name="StaircheckRayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+visible = false
+target_position = Vector3(0, -0.5, 0)
+
+[node name="CrouchRayCast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+target_position = Vector3(0, 1.6, 0)
+
+[node name="Neck" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.634684, -0.344597)
+
+[node name="Head" type="Node3D" parent="Neck"]
+
+[node name="Eyes" type="Node3D" parent="Neck/Head"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Neck/Head/Eyes"]
+reset_on_save = false
+root_node = NodePath("../..")
+libraries = {
+"": ExtResource("12_rby08")
+}
+
+[node name="Camera" type="Camera3D" parent="Neck/Head/Eyes"]
+transform = Transform3D(1, 0, 0, 0, 1, 4.46638e-06, 0, -4.46638e-06, 1, 0, 0, 0)
+cull_mask = 262143
+
+[node name="InteractionRaycast" type="RayCast3D" parent="Neck/Head/Eyes/Camera"]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 6
+hit_from_inside = true
+script = ExtResource("10_eek5e")
+
+[node name="UI_Interaction_Raycast" type="RayCast3D" parent="Neck/Head/Eyes/Camera"]
+target_position = Vector3(0, 0, -3.5)
+collision_mask = 32
+hit_from_inside = true
+collide_with_areas = true
+debug_shape_custom_color = Color(0.98275, 4.81308e-06, 1.92523e-07, 1)
+
+[node name="PlayerKick" parent="Neck/Head/Eyes/Camera" node_paths=PackedStringArray("PlayerBody") instance=ExtResource("11_y5yho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.1, 0.205803, -0.596604, -0.360908)
+PlayerBody = NodePath("../../../../..")
+kick_force = 25.0
+
+[node name="Wieldables" type="Node3D" parent="Neck/Head"]
+unique_name_in_owner = true
+
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.488, 0)
+stream = SubResource("AudioStreamRandomizer_af0lu")
+volume_db = -38.0
+bus = &"SFX"
+script = ExtResource("21_0hywu")
+generic_fallback_footstep_profile = ExtResource("22_ky7x6")
+footstep_material_library = ExtResource("23_0dmwv")
+
+[node name="AudioPlayer" type="AudioStreamPlayer3D" parent="."]
+script = ExtResource("25_t4upn")
+
+[node name="JumpCooldownTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="SlidingTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="KickTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="animation_finished" from="Neck/Head/Eyes/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="interactable_seen" from="Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_seen"]
+[connection signal="interactable_unseen" from="Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_unseen"]
+[connection signal="timeout" from="SlidingTimer" to="." method="_on_sliding_timer_timeout"]

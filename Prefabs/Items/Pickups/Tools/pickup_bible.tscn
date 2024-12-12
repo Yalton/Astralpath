@@ -1,0 +1,133 @@
+[gd_scene load_steps=26 format=4 uid="uid://gnc0arvdpdeb"]
+
+[ext_resource type="Texture2D" uid="uid://cbdo65vevhly2" path="res://Assets/Models/Items/Bible_Bible.png" id="1_8a6f8"]
+[ext_resource type="Script" path="res://Scripts/GameObjects/GameObject.gd" id="1_ik12f"]
+[ext_resource type="Texture2D" uid="uid://dmktjv7icgu63" path="res://Assets/Models/Items/Bible_BookPages.jpg" id="2_g2h5c"]
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Prefabs/Components/Interactions/PickupComponent.tscn" id="3_g0lfx"]
+[ext_resource type="Resource" uid="uid://dnaphbuvv74tv" path="res://Assets/Resources/Items/RoadFlare/road_flare_pickup.tres" id="4_j1y8q"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventorySlotPD.gd" id="5_3n4ma"]
+[ext_resource type="PackedScene" uid="uid://m82ivreg3ugd" path="res://Prefabs/Components/ImpactSounds.tscn" id="6_51s5y"]
+[ext_resource type="AudioStream" uid="uid://cl1llyise451u" path="res://Assets/Audio/Impacts/impactGlass_light_000.ogg" id="7_52sod"]
+[ext_resource type="AudioStream" uid="uid://c3ruc72xidtx6" path="res://Assets/Audio/Impacts/impactGlass_light_001.ogg" id="8_r5f63"]
+[ext_resource type="AudioStream" uid="uid://bmy2fw6y1gc42" path="res://Assets/Audio/Impacts/impactGlass_light_002.ogg" id="9_onfvr"]
+[ext_resource type="AudioStream" uid="uid://d31gb8y6dvco0" path="res://Assets/Audio/Impacts/impactGlass_light_003.ogg" id="10_cb26a"]
+[ext_resource type="AudioStream" uid="uid://c0ds3w6ienyuh" path="res://Assets/Audio/Impacts/impactGlass_light_004.ogg" id="11_dad2g"]
+[ext_resource type="AudioStream" uid="uid://brxfaq7a8f88b" path="res://Assets/Audio/Impacts/impactGlass_medium_000.ogg" id="12_p72o6"]
+[ext_resource type="AudioStream" uid="uid://clmfb5qvk06lx" path="res://Assets/Audio/Impacts/impactGlass_medium_001.ogg" id="13_ti6pi"]
+[ext_resource type="AudioStream" uid="uid://dm0jc0t81prps" path="res://Assets/Audio/Impacts/impactGlass_medium_002.ogg" id="14_4aeyo"]
+[ext_resource type="AudioStream" uid="uid://d2by8ro32cpp7" path="res://Assets/Audio/Impacts/impactGlass_medium_003.ogg" id="15_j7vmv"]
+[ext_resource type="AudioStream" uid="uid://d2nrnx15l5aux" path="res://Assets/Audio/Impacts/impactGlass_medium_004.ogg" id="16_372ab"]
+[ext_resource type="PackedScene" uid="uid://cio4x05ipvslu" path="res://Prefabs/Components/Interactions/CarryableComponent.tscn" id="17_v6rxd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufeet"]
+resource_name = "Bible"
+cull_mode = 2
+albedo_texture = ExtResource("1_8a6f8")
+roughness = 0.5
+texture_repeat = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2u3uc"]
+resource_name = "BookPages"
+cull_mode = 2
+albedo_texture = ExtResource("2_g2h5c")
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3rb66"]
+_surfaces = [{
+"aabb": AABB(-0.357582, -0.10232, -0.5, 0.715164, 0.11232, 1.00001),
+"format": 34359742465,
+"index_count": 306,
+"index_data": PackedByteArray("AQATAAAAAQAVABMAAQADAAMAAQABAAMAAgAFAAAAAgAEAAUABwAGAAYABwAHAAYABQAAAAAABQAFAAAAAwACAAIAAwADAAIABwAGAAYABwAHAAYABQAAAAAABQAFAAAAAgAEAAQAAgACAAQABAAHAAcABAAEAAcABgAFAAUABgAGAAUAAwACAAIAAwADAAIAAAABAAEAAAAAAAEABQAAAAAABQAFAAAAAQADAAMAAQABAAMABgAFAAUABgAGAAUAAAABAAEAAAAAAAEAAgAEAAQAAgACAAQABAAHAAcABAAEAAcABgAFAAUABgAGAAUAAQADAAMAAQABAAMABwAGAAYABwAHAAYAAwACAAIAAwADAAIAAAABAAEAAAAAAAEAAgAEAAQAAgACAAQABAAHAAcABAAEAAcACQAAAAgACQABAAAACgABAAkACgADAAEACwADAAoACwACAAMADAAGAA0ADAAFAAYADQAHAA4ADQAGAAcADgAEAA8ADgAHAAQACAAFAAwACAAAAAUADwACAAsADwAEAAIAAgAXAAMAAgAQABcAAwAVAAEAAwAXABUAEgAWABEAEgAUABYABwAZAAQABwAeABkAGwAfAB0AGwAYAB8ABQAcAAYABQAaABwABgAeAAcABgAcAB4AEQATABIAEQAQABMAEgAVABQAEgATABUAFAAXABYAFAAVABcAFgAQABEAFgAXABAAAAAQAAIAAAATABAAGgAdABwAGgAbAB0AHAAfAB4AHAAdAB8AHgAYABkAHgAfABgAGQAFAAQABQAbABoAGwAZABgABQAZABsA"),
+"lods": [0.237295, PackedByteArray("AQATAAAAAQAVABMAEgATABUAEgAVABQAEgAUABYAEgAWABEAEQATABIAEQAQABMAAAATABAAAAAQAAIAAgAFAAAAAgAEAAUAGAAFAAQAFAAXABYAFAAVABcAAwAXABUAAwAVAAEACQAAAAgACQABAAAACgABAAkACgADAAEACwADAAoACwACAAMADAAGAA0ADAAFAAYADQAGAAcADQAHAA4ADgAHAAQADgAEAA8ACAAFAAwACAAAAAUADwACAAsADwAEAAIAAgAXAAMAAgAQABcAFgAXABAAFgAQABEABwAYAAQABwAeABgAHgAfABgABQAYABwAGAAfAB0AHAAdAB8AHAAfAB4ABgAcAB4ABgAeAAcABQAcAAYAGAAdABwA")],
+"name": "Bible",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("/BS3vgAAAAAAAAA//BS3PgAAAAAAAAA//BS3vgAAAAAAAAC//BS3PgAAAAAAAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAC//BS3vgAAAADsUfg+6GavPgAAAADsUfg+6GavPgAAAADsUfi+/BS3vgAAAADsUfi+/BS3vjYSvb3sUfg+6GavPjYSvb3sUfg+6GavPjYSvb3sUfi+/BS3vjYSvb3sUfi+/BS3vih9YzsAAAC/Pr2zvgrXIzxCqPy+Pr2zvgrXIzxCqPw+/BS3vih9YzsAAAA/Pr2zPgrXIzxCqPw+/BS3Pih9YzsAAAA/Pr2zPgrXIzxCqPy+/BS3Pih9YzsAAAC//BS3vheN0b3Rqvu+/BS3vlo4wL0AAAC//BS3vlo4wL0AAAA//BS3vheN0b3Rqvs+/BS3Plo4wL0AAAA/zb+yPheN0b3Rqvs+/BS3Plo4wL0AAAC/zb+yPheN0b3Rqvu+")
+}, {
+"aabb": AABB(-0.357582, -0.0923199, -0.485, 0.700164, 0.0923299, 0.97001),
+"format": 34359742465,
+"index_count": 18,
+"index_data": PackedByteArray("AQAGAAIAAQAFAAYAAgAHAAMAAgAGAAcAAAAFAAEAAAAEAAUA"),
+"name": "BookPages",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/BS3vgAAAADsUfg+6GavPgAAAADsUfg+6GavPgAAAADsUfi+/BS3vgAAAADsUfi+/BS3vjYSvb3sUfg+6GavPjYSvb3sUfg+6GavPjYSvb3sUfi+/BS3vjYSvb3sUfi+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0t25i"]
+resource_name = "Bible_Bible_001"
+_surfaces = [{
+"aabb": AABB(-0.357582, -0.10232, -0.5, 0.715164, 0.11232, 1.00001),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAskhU8gO/VOyySFTyA79U7LJIVPIDv1TsskhU8IVR+PyySFTwhVH4/LJIVPCFUfj8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAP7epfT8hVH4/t6l9PyFUfj+3qX0/IVR+PwAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAgD8AAIA/t6l9P4Dv1Tu3qX0/gO/VO7epfT+A79U7AACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAAAAAKYKPAAAAAAApgo8AAAAAACmCjwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAaNV9PwAAAABo1X0/AAAAAGjVfT8AAIA/AACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AACAP4f4fD9o1X0/h/h8P2jVfT+H+Hw/aNV9PwAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAh/h8P8ClCjyH+Hw/wKUKPIf4fD/ApQo8AAAAAAAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAAAAACySFTyA79U7LJIVPCFUfj8AAAAAAACAPwAAAAAAAIA/t6l9PyFUfj+3qX0/IVR+PwAAgD8AAIA/AACAPwAAgD+3qX0/gO/VOwAAgD8AAAAAAACAPwAAAAAAAAAAAKYKPAAAgD8AAIA/AACAPwAAgD+H+Hw/aNV9PwAAgD8AAAAAAACAPwAAAACH+Hw/wKUKPA=="),
+"format": 34359742487,
+"index_count": 306,
+"index_data": PackedByteArray("AwBSAAAAAwBZAFIABAAaAAoABAAZABoACAARAAIACAAOABEAFgAdABMAFgAeAB0AEAAYAAEAEAAcABgAGgAjABsAGgAiACMAHgAmAB0AHgAnACYAHAAgABgAHAAlACAABwAfAA0ABwAbAB8ADQAeABYADQAfAB4AEwAcABAAEwAdABwACgAbAAcACgAaABsAAQAZAAQAAQAYABkAJQA2ACAAJQA9ADYAIQA5ACIAIQA4ADkAJgA9ACUAJgBAAD0AGAAhABkAGAAgACEAGwAoAB8AGwAjACgAHwAnAB4AHwAoACcAHQAlABwAHQAmACUAGQAiABoAGQAhACIAJwBAACYAJwBCAEAAIgA6ACMAIgA5ADoAIAA4ACEAIAA2ADgAJABFACkAJAA7AEUAKABCACcAKABEAEIALAA2ACoALAA4ADYALQA4ACwALQA5ADgALgA5AC0ALgA6ADkAMABBADIAMAA+AEEAMgBDADMAMgBBAEMAMwBGADQAMwBDAEYAKwA/ADEAKwA3AD8ANQA8AC8ANQBHADwABgBgAAkABgBIAGAACwBcAAUACwBjAFwAUABeAE0AUABXAF4AFQBnAAwAFQB3AGcAbgB8AHUAbgBlAHwADwBwABIADwBqAHAAFAB6ABcAFABzAHoATgBUAFEATgBKAFQATwBaAFYATwBTAFoAWABiAF8AWABbAGIAXQBJAEwAXQBhAEkAAgBLAAgAAgBVAEsAawB0AHEAawBtAHQAcgB9AHkAcgB2AH0AeABkAGgAeAB7AGQAaQARAA4AEQBvAGwAbwBpAGYAEQBpAG8A"),
+"lods": [0.237295, PackedByteArray("AwCFAAAAAwCJAIUATwCFAIkATwCJAIcAhACHAIsAhACLAIMAgwCGAIQAgwCCAIYAAgCGAIIAAgCCAAgACAARAAIACAAOABEAZgARAA4AiACNAIsAiACKAI0ACwCNAIoACwCKAAUALAABACoALAAEAAEALQAEACwALQAKAAQALgAKAC0ALgAHAAoAMABBADIAMAA+AEEAMgBBAEMAMgBDADMAMwBDAEYAMwBGADQAKwA/ADEAKwA3AD8ANQA8AC8ANQBHADwABgCMAAkABgCBAIwAXQCMAIEAXQCBAEwAgACOAH4AgACSAI4AkgB7AI4AfwCOAI8AjgCUAJEAkACRAJQAkACUAJMAFACQAJMAFACTABcADwBwABIAZAB0AHAA")],
+"material": SubResource("StandardMaterial3D_ufeet"),
+"name": "Bible",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 149,
+"vertex_data": PackedByteArray("/BS3vgAAAAAAAAA//BS3vgAAAAAAAAA//BS3vgAAAAAAAAA//BS3PgAAAAAAAAA//BS3PgAAAAAAAAA//BS3PgAAAAAAAAA//BS3vgAAAAAAAAC//BS3vgAAAAAAAAC//BS3vgAAAAAAAAC//BS3PgAAAAAAAAC//BS3PgAAAAAAAAC//BS3PgAAAAAAAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAA//BS3vjYSvb0AAAA//BS3vjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAC//BS3PjYSvb0AAAC//BS3PjYSvb0AAAC//BS3vgAAAAAAAAA//BS3PgAAAAAAAAA//BS3PgAAAAAAAAC//BS3vgAAAAAAAAC//BS3vjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vgAAAAAAAAA//BS3PgAAAAAAAAA//BS3PgAAAAAAAAC//BS3vgAAAAAAAAC//BS3vgAAAAAAAAC//BS3vjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vgAAAADsUfg+/BS3vgAAAADsUfg+6GavPgAAAADsUfg+6GavPgAAAADsUfi+/BS3vgAAAADsUfi+/BS3vgAAAADsUfi+/BS3vjYSvb3sUfg+/BS3vjYSvb3sUfg+6GavPjYSvb3sUfg+6GavPjYSvb3sUfi+/BS3vjYSvb3sUfi+/BS3vjYSvb3sUfi+/BS3vgAAAAAAAAA//BS3vgAAAAAAAAA//BS3PgAAAAAAAAA//BS3PgAAAAAAAAC//BS3vgAAAAAAAAC//BS3vgAAAAAAAAC//BS3vgAAAAAAAAC//BS3vjYSvb0AAAA//BS3vjYSvb0AAAA//BS3vjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAA//BS3PjYSvb0AAAC//BS3PjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vjYSvb0AAAC//BS3vih9YzsAAAC//BS3vih9YzsAAAC//BS3vih9YzsAAAC//BS3vih9YzsAAAC/Pr2zvgrXIzxCqPy+Pr2zvgrXIzxCqPy+Pr2zvgrXIzxCqPy+Pr2zvgrXIzxCqPw+Pr2zvgrXIzxCqPw+Pr2zvgrXIzxCqPw+/BS3vih9YzsAAAA//BS3vih9YzsAAAA//BS3vih9YzsAAAA//BS3vih9YzsAAAA/Pr2zPgrXIzxCqPw+Pr2zPgrXIzxCqPw+Pr2zPgrXIzxCqPw+/BS3Pih9YzsAAAA//BS3Pih9YzsAAAA//BS3Pih9YzsAAAA//BS3Pih9YzsAAAA/Pr2zPgrXIzxCqPy+Pr2zPgrXIzxCqPy+Pr2zPgrXIzxCqPy+/BS3Pih9YzsAAAC//BS3Pih9YzsAAAC//BS3Pih9YzsAAAC//BS3Pih9YzsAAAC//BS3vheN0b3Rqvu+/BS3vheN0b3Rqvu+/BS3vheN0b3Rqvu+/BS3vlo4wL0AAAC//BS3vlo4wL0AAAC//BS3vlo4wL0AAAC//BS3vlo4wL0AAAA//BS3vlo4wL0AAAA//BS3vlo4wL0AAAA//BS3vheN0b3Rqvs+/BS3vheN0b3Rqvs+/BS3vheN0b3Rqvs+/BS3Plo4wL0AAAA//BS3Plo4wL0AAAA//BS3Plo4wL0AAAA//BS3Plo4wL0AAAA/zb+yPheN0b3Rqvs+zb+yPheN0b3Rqvs+zb+yPheN0b3Rqvs+/BS3Plo4wL0AAAC//BS3Plo4wL0AAAC//BS3Plo4wL0AAAC//BS3Plo4wL0AAAC/zb+yPheN0b3Rqvu+zb+yPheN0b3Rqvu+zb+yPheN0b3Rqvu+/BS3vjYSvb0AAAC//BS3vjYSvb0AAAA//BS3PjYSvb0AAAC//BS3vih9YzsAAAC//BS3vih9YzsAAAC/Pr2zvgrXIzxCqPy+Pr2zvgrXIzxCqPw+/BS3vih9YzsAAAA//BS3vih9YzsAAAA/Pr2zPgrXIzxCqPw+Pr2zPgrXIzxCqPw+/BS3Pih9YzsAAAA//BS3Pih9YzsAAAA/Pr2zPgrXIzxCqPy+/BS3Pih9YzsAAAC//BS3Pih9YzsAAAC//BS3vheN0b3Rqvu+/BS3Plo4wL0AAAA//BS3Plo4wL0AAAA/zb+yPheN0b3Rqvs+/BS3Plo4wL0AAAC//BS3Plo4wL0AAAC/zb+yPheN0b3Rqvu+/////////7//f///////v////3////+//////////7//f///////vwAA/3////+//3//f////z//f///////v////3////+//3//f////z//f///////vwAA/3////+//3//f////z//f///////v////3////+//////////7//f///////v////3////+//////////7//f///////vwAA/3////+//3//f////z//f///////vwAA/3////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////78AAP9/////v/9///////+//3///////7//f///////vwAA/3////+//38AAP///78AAP9/////v/9/AAD///+//38AAP///7//fwAA////vwAA/3////+//3///////78AAP9/////v/9///////+//3///////7//f///////v/9///////+/AAD/f////7//f///////v/9/AAD///+/AAD/f////7//f///////v/9/AAD///+//3///////7//fwAA////v/9///////+//3///////7//fwAA////vwAA/3////+//3//f////z//f/8/////P/+//z//v/8f////f////7//f/8/////P/9/AAD///8//7//P/+//x//vwAA////P/9/AAD///8//7//P/+//x//////////v/+/AAD///8//7//P/+//x////9/////v/+/AAD///8//38AAP///z//P/8//7//X/////////+//78AAP///z//P/8//7//XwAA/3////+//3//P////z//fwAA////P/8//z//v/9f/3//f////z//f/8/////P/8//z//v/9fAAD/f////7//f/+/////v/9////+//+/////f////7//f/9/////P/9//7////+/////f////7//////////v/+///////+/////f////7//v///////v/9///////+/////f////7//////////v/+///////+//z//v/+//98AAP9/////v/+///////+//3///////7//P/+//7//3/9//3////8//3//v/7//7//P/+//7//3wAA/3////+//3//v/7//7//f///////v/8//7//v//f/39vrP///z//f///////v/9/U7b///8//3+3UP///z985X1l/7//H0evSC////8/gZqCGv///z985QAA////v7bQt1D/v/8ffKUAAP///z//P/8/////P7bQAAD///+/ghp9Zf+//199ZYIa////P/9/fWX///8/SC+3UP+//1//f/jT////v/9///////+/SC9Hr/+//9+CWoHa////v/9/5L7///8/ghqBmv+//9+3ULbQ/v//vw==")
+}, {
+"aabb": AABB(-0.357582, -0.0923199, -0.485, 0.700164, 0.0923299, 0.97001),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAAAA"),
+"format": 34359742487,
+"index_count": 18,
+"index_data": PackedByteArray("AgAKAAQAAgAIAAoAAwALAAUAAwAJAAsAAAAHAAEAAAAGAAcA"),
+"material": SubResource("StandardMaterial3D_2u3uc"),
+"name": "BookPages",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("/BS3vgAAAADsUfg+6GavPgAAAADsUfg+6GavPgAAAADsUfg+6GavPgAAAADsUfi+6GavPgAAAADsUfi+/BS3vgAAAADsUfi+/BS3vjYSvb3sUfg+6GavPjYSvb3sUfg+6GavPjYSvb3sUfg+6GavPjYSvb3sUfi+6GavPjYSvb3sUfi+/BS3vjYSvb3sUfi+/////////7//////////vwAA/3////+//3//f////z8AAP9/////v/9//3////8//////////7//////////vwAA/3////+//3//f////z8AAP9/////v/9//3////8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_3rb66")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d6eb1"]
+points = PackedVector3Array(-0.365537, -0.110212, -0.507937, 0.364622, 0.0167228, 0.507937, 0.364622, -0.110212, 0.507937, 0.364622, 0.0167228, -0.507937, -0.365537, 0.0167228, 0.507937, -0.365537, -0.110212, 0.507937, 0.364622, -0.110212, -0.507937, -0.365537, 0.0167228, -0.507937)
+
+[sub_resource type="Resource" id="Resource_jjxhh"]
+resource_local_to_scene = true
+script = ExtResource("5_3n4ma")
+inventory_item = ExtResource("4_j1y8q")
+quantity = 1
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1jerw"]
+random_pitch = 1.1
+random_volume_offset_db = 3.0
+streams_count = 10
+stream_0/stream = ExtResource("7_52sod")
+stream_1/stream = ExtResource("8_r5f63")
+stream_2/stream = ExtResource("9_onfvr")
+stream_3/stream = ExtResource("10_cb26a")
+stream_4/stream = ExtResource("11_dad2g")
+stream_5/stream = ExtResource("12_p72o6")
+stream_6/stream = ExtResource("13_ti6pi")
+stream_7/stream = ExtResource("14_4aeyo")
+stream_8/stream = ExtResource("15_j7vmv")
+stream_9/stream = ExtResource("16_372ab")
+
+[node name="Bible" type="RigidBody3D"]
+script = ExtResource("1_ik12f")
+
+[node name="Bible_001" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.19521, 0, 0, 0, 0, -0.19521, 0, 0.19521, 0, 0, 0, 0)
+mesh = SubResource("ArrayMesh_0t25i")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.19521, 0, 0, 0, 0, -0.19521, 0, 0.19521, 0, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_d6eb1")
+
+[node name="PickupComponent" parent="." instance=ExtResource("3_g0lfx")]
+slot_data = SubResource("Resource_jjxhh")
+
+[node name="ImpactSounds" parent="." instance=ExtResource("6_51s5y")]
+impact_sounds = SubResource("AudioStreamRandomizer_1jerw")
+
+[node name="CarryableComponent" parent="." instance=ExtResource("17_v6rxd")]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7rw3k4l2las7"]
+
+[ext_resource type="Script" path="res://Scripts/Components/HitboxHurtbox/DamageApplicatorComponent.gd" id="1_l8t63"]
+
+[node name="DamageApplicatorComponent" type="Node3D"]
+script = ExtResource("1_l8t63")

@@ -1,0 +1,2 @@
+extends QuestGroup
+class_name CompletedQuestsGroup

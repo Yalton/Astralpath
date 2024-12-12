@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3 uid="uid://bdput0yu0q3k3"]
+
+[ext_resource type="Script" path="res://Scripts/Items/Wieldables/Wieldable_Consumable.gd" id="1_roees"]
+[ext_resource type="AnimationLibrary" uid="uid://brwisetimpi05" path="res://Assets/Animations/Wieldables/HealthPotion.res" id="2_mk8ry"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jch86"]
+top_radius = 0.07
+bottom_radius = 0.15
+height = 0.4
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5atll"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_evgup"]
+top_radius = 0.025
+bottom_radius = 0.15
+height = 0.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ennfl"]
+transparency = 1
+blend_mode = 1
+cull_mode = 1
+albedo_color = Color(0.815686, 1, 1, 0.196078)
+
+[node name="HealthPotion" type="Node3D" node_paths=PackedStringArray("wieldable_mesh")]
+script = ExtResource("1_roees")
+projectile_velocity = 5.0
+wieldable_mesh = NodePath("HealthPotionMesh")
+anim_equip = "HealthPotion/equip"
+anim_unequip = "HealthPotion/unequip"
+anim_action_primary = "HealthPotion/primary"
+anim_action_secondary = "HealthPotion/throw"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"HealthPotion": ExtResource("2_mk8ry")
+}
+
+[node name="HealthPotionMesh" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.2, -0.4)
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="HealthPotionMesh"]
+transform = Transform3D(0.685, 0, 0, 0, 0.685, 0, 0, 0, 0.685, 0, -0.1043, 0)
+mesh = SubResource("CylinderMesh_jch86")
+material = SubResource("StandardMaterial3D_5atll")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="HealthPotionMesh"]
+mesh = SubResource("CylinderMesh_evgup")
+material = SubResource("StandardMaterial3D_ennfl")
+
+[node name="Bullet_Point" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.318679, -0.247685, -0.624254)

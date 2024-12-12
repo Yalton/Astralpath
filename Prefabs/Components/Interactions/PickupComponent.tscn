@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://1xq4y42qkcur"]
+
+[ext_resource type="Script" path="res://Scripts/Components/Interactions/PickupComponent.gd" id="1_8qend"]
+
+[node name="PickupComponent" type="Node3D"]
+script = ExtResource("1_8qend")
+input_map_action = "interact"
+interaction_text = "Pick up"

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://k28yrbg3k3pw"]
+
+[ext_resource type="Script" path="res://Scripts/Components/HitboxHurtbox/HurtboxComponent.gd" id="1_41iy7"]
+
+[node name="HurtboxComponent" type="Node"]
+script = ExtResource("1_41iy7")

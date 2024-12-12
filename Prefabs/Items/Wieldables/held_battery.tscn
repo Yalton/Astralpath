@@ -1,0 +1,73 @@
+[gd_scene load_steps=9 format=3 uid="uid://dkn22c7h6xw56"]
+
+[ext_resource type="AnimationLibrary" uid="uid://brwisetimpi05" path="res://Assets/Animations/Wieldables/HealthPotion.res" id="1_nvdf6"]
+[ext_resource type="Script" path="res://Scripts/Items/Wieldables/Wieldable_Base.gd" id="1_wkqv4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kibxn"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.2
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jndtc"]
+albedo_color = Color(0.1, 0.1, 0.1, 1)
+metallic_specular = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yfdl5"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clrid"]
+albedo_color = Color(0.658824, 0.396078, 0, 1)
+metallic_specular = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_52gtl"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3meu"]
+albedo_color = Color(0.658824, 0.658824, 0.658824, 1)
+metallic_specular = 0.2
+
+[node name="HeldBattery" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.749903, 0.661547, 0, -0.661547, 0.749903, 0, 0, 0)
+script = ExtResource("1_wkqv4")
+
+[node name="BatteryMesh" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.2, -0.4)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BatteryMesh"]
+mesh = SubResource("CylinderMesh_kibxn")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_jndtc")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="BatteryMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_yfdl5")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_clrid")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="BatteryMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("CylinderMesh_52gtl")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_k3meu")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"HealthPotion": ExtResource("1_nvdf6")
+}
+
+[node name="Bullet_Point" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.301269, -0.13, -0.542395)

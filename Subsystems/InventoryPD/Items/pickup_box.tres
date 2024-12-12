@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PlaceableItemPD" load_steps=4 format=3 uid="uid://cqivv1mg3fqg"]
+
+[ext_resource type="Texture2D" uid="uid://06vf1im5o5pe" path="res://Logo.png" id="1_xoyge"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/PlaceableItemPD.gd" id="3_0uqt5"]
+[ext_resource type="PackedScene" uid="uid://cv518p6ghrnnc" path="res://Prefabs/Items/Wieldables/held_test_box.tscn" id="4_c3q06"]
+
+[resource]
+script = ExtResource("3_0uqt5")
+placed_scene = "res://Prefabs/Items/Placeables/PlaceableBox.tscn"
+name = "TestBox"
+description = "TestForPlaceable"
+icon = ExtResource("1_xoyge")
+is_stackable = false
+stack_size = 0
+drop_scene = "res://Prefabs/Items/Pickups/Placeable/pickup_box.tscn"
+hint_text_on_use = ""
+is_wieldable = true
+wieldable_scene = ExtResource("4_c3q06")
+no_reload = true
+charge_max = 0.0
+ammo_item_name = ""
+charge_current = 1.0
+wieldable_range = 10.0
+wieldable_damage = 5.0

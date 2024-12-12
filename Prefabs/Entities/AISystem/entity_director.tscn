@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://y51sympb2qvb"]
+
+[ext_resource type="Script" path="res://Scripts/Entities/AI/entity_director.gd" id="1_6g327"]
+
+[node name="EntityDirector" type="Node3D"]
+script = ExtResource("1_6g327")

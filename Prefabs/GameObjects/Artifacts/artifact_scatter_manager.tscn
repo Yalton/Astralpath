@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://wk5pruu1kclc"]
+
+[ext_resource type="Script" path="res://Scripts/GameObjects/Artifacts/artifact_scatter_manager.gd" id="1_y074x"]
+
+[node name="ArtifactScatterManager" type="Node"]
+script = ExtResource("1_y074x")

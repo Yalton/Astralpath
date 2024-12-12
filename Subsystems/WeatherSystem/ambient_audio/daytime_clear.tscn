@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://r25kx183v3sk"]
+
+[ext_resource type="AudioStream" uid="uid://nuaoxsbhytci" path="res://Assets/Audio/Ambience/weather/dayTimeClear.ogg" id="1_muduj"]
+
+[node name="DaytimeClear" type="AudioStreamPlayer"]
+stream = ExtResource("1_muduj")
+bus = &"Ambience"

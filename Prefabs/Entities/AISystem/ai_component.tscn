@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7st13r7ixf0i"]
+
+[ext_resource type="Script" path="res://Scripts/Entities/AI/ai_component.gd" id="1_iwnso"]
+[ext_resource type="Script" path="res://Scripts/Resources/AI/Behaviors/base_behavior.gd" id="2_60snn"]
+
+[node name="AIComponent" type="Node"]
+script = ExtResource("1_iwnso")
+behaviors = Array[ExtResource("2_60snn")]([null])

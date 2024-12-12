@@ -1,0 +1,37 @@
+[gd_scene load_steps=8 format=3 uid="uid://bqhkrqfdehajw"]
+
+[ext_resource type="Shader" path="res://addons/Imposter/imposter/materials/shaders/ImpostorShader.gdshader" id="1_e5esq"]
+[ext_resource type="Texture2D" uid="uid://dlpcdxwm1r3kw" path="res://Prefabs/Environment/Natural/Trees/Impostors/pine_tree/base_pine_tree_impostor_albedo.png" id="2_bd0vj"]
+[ext_resource type="Texture2D" uid="uid://d3ctms1pyqr52" path="res://Prefabs/Environment/Natural/Trees/Impostors/pine_tree/base_pine_tree_impostor_depth.png" id="3_ad7se"]
+[ext_resource type="Texture2D" uid="uid://c8ex2i7tkunss" path="res://Prefabs/Environment/Natural/Trees/Impostors/pine_tree/base_pine_tree_impostor_normal.png" id="4_ljpel"]
+[ext_resource type="Texture2D" uid="uid://mqtfksrm37o" path="res://Prefabs/Environment/Natural/Trees/Impostors/pine_tree/base_pine_tree_impostor_orm.png" id="5_bt4xa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_utcdw"]
+render_priority = 0
+shader = ExtResource("1_e5esq")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/imposterFrames = Vector2(16, 16)
+shader_parameter/positionOffset = Vector3(1.474, 265.758, 3.21999)
+shader_parameter/isFullSphere = true
+shader_parameter/alpha_clamp = 0.5
+shader_parameter/dither = false
+shader_parameter/scale = 307.043
+shader_parameter/depth_scale = 0.0
+shader_parameter/normalmap_depth = 1.0
+shader_parameter/aabb_max = 153.521
+shader_parameter/imposterTextureAlbedo = ExtResource("2_bd0vj")
+shader_parameter/imposterTextureNormal = ExtResource("4_ljpel")
+shader_parameter/imposterTextureDepth = ExtResource("3_ad7se")
+shader_parameter/imposterTextureOrm = ExtResource("5_bt4xa")
+
+[sub_resource type="QuadMesh" id="QuadMesh_2q7se"]
+material = SubResource("ShaderMaterial_utcdw")
+custom_aabb = AABB(-107.676, -265.758, -105.106, 327.45, 1195.91, 324.978)
+
+[node name="Impostor" type="Node3D"]
+
+[node name="mesh-impostor" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_2q7se")

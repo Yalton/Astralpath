@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="ConsumableItemPD" load_steps=9 format=3 uid="uid://cpqxudfjtjw66"]
+
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/ConsumableItemPD.gd" id="3_4qsd3"]
+[ext_resource type="Script" path="res://Scripts/Resources/Items/WieldableAnimations.gd" id="6_dqpwr"]
+[ext_resource type="PackedScene" uid="uid://bdput0yu0q3k3" path="res://Prefabs/Items/Wieldables/health_potion.tscn" id="6_gs74k"]
+
+[sub_resource type="Resource" id="Resource_e7m4r"]
+metadata/__load_path__ = "res://Assets/Graphics/HintIcons/Hint_Heart.png"
+
+[sub_resource type="Resource" id="Resource_2g7qc"]
+metadata/__load_path__ = "res://Assets/Graphics/ItemIcons/CogitoHealthPotion.png"
+
+[sub_resource type="Resource" id="Resource_0uekc"]
+metadata/__load_path__ = "res://Assets/Audio/Misc/handleSmallLeather.ogg"
+
+[sub_resource type="Resource" id="Resource_7ygrk"]
+metadata/__load_path__ = "res://Assets/Audio/Misc/phaserUp5.ogg"
+
+[sub_resource type="Resource" id="Resource_5afwu"]
+script = ExtResource("6_dqpwr")
+player_anim_equip = "items_general_takeout"
+player_anim_unequip = "items_general_putaway"
+player_anim_hold = "hold"
+player_anim_action_primary = "action_primary"
+player_anim_action_secondary = "action_secondary"
+player_anim_reload = "reload"
+player_anim_drop = "items_general_drop"
+item_anim_equip = "equip"
+item_anim_unequip = "unequip"
+item_anim_action_primary = "action_primary"
+item_anim_action_secondary = "action_secondary"
+item_anim_reload = "reload"
+
+[resource]
+script = ExtResource("3_4qsd3")
+attribute_name = "health"
+attribute_change_amount = 10.0
+value_to_change = 0
+id = 56
+name = "Health Potion"
+category = "Consumable"
+description = "Tastes better than it looks."
+in_shop = true
+price = 20
+icon = SubResource("Resource_2g7qc")
+is_stackable = true
+stack_size = 5
+drop_scene = "res://Prefabs/Items/Pickups/Consumable/pickup_health_potion.tscn"
+hint_icon_on_use = SubResource("Resource_e7m4r")
+hint_text_on_use = "You've gained 10 health."
+sound_use = SubResource("Resource_7ygrk")
+sound_pickup = SubResource("Resource_0uekc")
+is_wieldable = true
+wieldable_scene = ExtResource("6_gs74k")
+no_reload = false
+charge_max = 0.0
+ammo_item_name = ""
+charge_current = 1.0
+wieldable_range = 10.0
+wieldable_animations = SubResource("Resource_5afwu")

@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bl1fnnhdjxjnt"]
+
+[ext_resource type="Script" path="res://Scripts/Zones/hazard_zone.gd" id="1_qrpue"]
+[ext_resource type="FontFile" uid="uid://0n6rmlh8d60u" path="res://Assets/Fonts/Montserrat/Montserrat-ExtraBold.ttf" id="3_mp6pc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_in244"]
+size = Vector3(1.5, 3, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x600l"]
+size = Vector3(1.5, 3, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_84cqo"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 0, 0, 0.392157)
+rim = 0.0
+rim_tint = 0.0
+backlight = Color(0.509804, 0.294118, 0.294118, 1)
+disable_receive_shadows = true
+
+[node name="MurderZone" type="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0, 0)
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_qrpue")
+hazard_damage = 100000.0
+remove_all_nodes = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_in244")
+
+[node name="TransparentBox" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_x600l")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_84cqo")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
+visible = false
+text = "HAZARD
+ZONE"
+font = ExtResource("3_mp6pc")
+font_size = 40
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

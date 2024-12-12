@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ConsumableItemPD" load_steps=6 format=3 uid="uid://060gqm74tdlk"]
+
+[ext_resource type="Texture2D" uid="uid://xdrsyodejj36" path="res://Assets/Graphics/HintIcons/Hint_Drop.png" id="1_1g5jd"]
+[ext_resource type="Texture2D" uid="uid://ra2d8abru67o" path="res://Assets/Graphics/ItemIcons/Cogito_StaminaExtension.png" id="2_ylptx"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/ConsumableItemPD.gd" id="3_vpu4k"]
+[ext_resource type="AudioStream" uid="uid://npav2p2tk10i" path="res://Assets/Audio/Misc/handleSmallLeather.ogg" id="4_3code"]
+[ext_resource type="AudioStream" uid="uid://bna1nc66vw053" path="res://Assets/Audio/Misc/phaserUp5.ogg" id="4_obcds"]
+
+[resource]
+script = ExtResource("3_vpu4k")
+attribute_name = "stamina"
+attribute_change_amount = 25.0
+value_to_change = 1
+name = "Stamina Extension"
+description = "Drinking this permanently increases your maximum stamina."
+icon = ExtResource("2_ylptx")
+is_stackable = true
+stack_size = 5
+drop_scene = "res://Prefabs/Items/Pickups/Consumable/pickup_stamina_extension.tscn"
+hint_icon_on_use = ExtResource("1_1g5jd")
+hint_text_on_use = "Max stamina increased by 25."
+sound_use = ExtResource("4_obcds")
+sound_pickup = ExtResource("4_3code")
+is_wieldable = true
+no_reload = false
+charge_max = 0.0
+ammo_item_name = ""
+charge_current = 0.0
+wieldable_range = 10.0
+wieldable_damage = 5.0

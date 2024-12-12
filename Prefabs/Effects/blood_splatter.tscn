@@ -1,0 +1,121 @@
+[gd_scene load_steps=17 format=3 uid="uid://bnp2fmj8u7whd"]
+
+[ext_resource type="Shader" uid="uid://i4530fmjfaxo" path="res://Assets/Shader/Blood/blood.tres" id="1_8mhcq"]
+[ext_resource type="Script" path="res://Scripts/ImpactParticle.gd" id="2_ospd6"]
+[ext_resource type="Shader" uid="uid://b1wdkryuh65mm" path="res://Assets/Shader/Blood/blood_spot.tres" id="2_tmp4x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xy8yx"]
+render_priority = 0
+shader = ExtResource("1_8mhcq")
+shader_parameter/ColorParameter = Color(1, 0, 0.071664, 1)
+
+[sub_resource type="Curve" id="Curve_i18iv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.200141), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4r8wd"]
+curve = SubResource("Curve_i18iv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c8ef2"]
+spread = 2.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+linear_accel_min = 2.0
+linear_accel_max = 3.0
+scale_min = 0.8
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_4r8wd")
+collision_mode = 2
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_0veai"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j64ek"]
+render_priority = 0
+shader = ExtResource("2_tmp4x")
+shader_parameter/ColorParameter = Color(1, 0, 0.0705882, 1)
+
+[sub_resource type="Curve" id="Curve_kp3j3"]
+_data = [Vector2(0, 0.709091), 0.0, 0.0, 0, 0, Vector2(0.155844, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_0pimk"]
+curve = SubResource("Curve_kp3j3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cl5pt"]
+gravity = Vector3(0, 0, 0)
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_0pimk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_xiiue"]
+orientation = 1
+
+[sub_resource type="Animation" id="Animation_6xrfu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../blood:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.64262, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3ur3h"]
+resource_name = "turn around turn around turn around"
+length = 7.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../blood:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.28319, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oy5wu"]
+_data = {
+"RESET": SubResource("Animation_6xrfu"),
+"turn around turn around turn around": SubResource("Animation_3ur3h")
+}
+
+[node name="blood" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_xy8yx")
+emitting = false
+amount = 30
+sub_emitter = NodePath("../blood_spot")
+lifetime = 0.2
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_c8ef2")
+draw_pass_1 = SubResource("QuadMesh_0veai")
+script = ExtResource("2_ospd6")
+
+[node name="blood_spot" type="GPUParticles3D" parent="."]
+material_override = SubResource("ShaderMaterial_j64ek")
+cast_shadow = 0
+emitting = false
+amount = 300
+lifetime = 3.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_cl5pt")
+draw_pass_1 = SubResource("QuadMesh_xiiue")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="blood_spot"]
+libraries = {
+"": SubResource("AnimationLibrary_oy5wu")
+}
+autoplay = "turn around turn around turn around"
+
+[node name="BulletPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)

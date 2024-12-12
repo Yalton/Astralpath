@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InventoryPD" load_steps=2 format=3 uid="uid://gf3tnftaukdl"]
+
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/InventoryPD.gd" id="1_lx7ry"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_lx7ry")
+inventory_slots = Array[Resource("res://Subsystems/InventoryPD/CustomResources/InventorySlotPD.gd")]([null, null, null, null, null])

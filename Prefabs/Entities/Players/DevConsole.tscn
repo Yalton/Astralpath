@@ -1,0 +1,72 @@
+[gd_scene load_steps=4 format=3 uid="uid://coach04qk0px6"]
+
+[ext_resource type="Script" path="res://Scripts/Entities/Player/DevConsole.gd" id="1_e8qd5"]
+[ext_resource type="Theme" uid="uid://leudtt5jh16a" path="res://Theme/Cogito_Theme_A.tres" id="2_854xd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07isf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101961, 0.101961, 0.101961, 0.784314)
+
+[node name="DevConsole" type="Control"]
+layout_direction = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 10.55
+script = ExtResource("1_e8qd5")
+
+[node name="MarginContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 81.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2_854xd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_07isf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("2_854xd")
+theme_type_variation = &"PromptLabel"
+text = "Dev Console
+"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="OutPut" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+fit_content = true
+context_menu_enabled = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 3
+expand_to_text_length = true
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "player@cryptidCrusaders:~/"

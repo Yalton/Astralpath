@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=4 uid="uid://q1jymsyirpr2"]
+
+[ext_resource type="Texture2D" uid="uid://dfj2alffkka8q" path="res://Assets/Models/Environment/Natural/Misc/pine_needles/textures/PineNeedles001.png" id="1_mjom8"]
+[ext_resource type="Texture2D" uid="uid://djq6wcaxrb7tx" path="res://Assets/Models/Environment/Natural/Misc/pine_needles/textures/PineNeedles001_2K-JPG_Roughness.jpg" id="2_pbkxf"]
+[ext_resource type="Texture2D" uid="uid://bxmq2safsfft1" path="res://Assets/Models/Environment/Natural/Misc/pine_needles/textures/PineNeedles001_2K-JPG_NormalGL.jpg" id="3_aagph"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_244v4"]
+resource_name = "PineNeedles"
+transparency = 2
+alpha_scissor_threshold = 0.454612
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_mjom8")
+metallic_texture = ExtResource("2_pbkxf")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_pbkxf")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_aagph")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_487qe"]
+_surfaces = [{
+"aabb": AABB(-1.19857, -0.02, -1.19857, 2.39714, 0.06, 2.39714),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAADAAEAAAACAAMABAAHAAUABAAGAAcACAALAAkACAAKAAsADAAPAA0ADAAOAA8A"),
+"name": "PineNeedles",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("NBVVVcrqAADK6lVVyuoAADQVVVU0FQAAyupVVTQVAAAAAAAA1i8AANYvAAD//wAAKNAAAAAAAAD//wAAKNAAAP9//3/S4QAA0uH/f/9/AAAsHv9//38AAP9//38sHgAAr6j//6+oAACvqP//T1cAAE9X//+vqAAAT1f//09XAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w02tf"]
+resource_name = "pine_needles_Plane_024"
+_surfaces = [{
+"aabb": AABB(-1.19857, -0.02, -1.19857, 2.39714, 0.06, 2.39714),
+"attribute_data": PackedByteArray("AAD///////8AAAAA//8AAAAA////////AAAAAP//AAAAAP///////wAAAAD//wAAAAD///////8AAAAA//8AAA=="),
+"format": 34896613399,
+"index_count": 24,
+"index_data": PackedByteArray("AAADAAEAAAACAAMABAAHAAUABAAGAAcACAALAAkACAAKAAsADAAPAA0ADAAOAA8A"),
+"material": SubResource("StandardMaterial3D_244v4"),
+"name": "PineNeedles",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("NBVVVcrq/7/K6lVVyur/vzQVVVU0Ff+/yupVVTQV/78AAAAA1i870NYvAAD//zvQKNAAAAAAO9D//wAAKNA70P9//3/S4fzF0uH/f/9//MUsHv9//3/8xf9//38sHvzFr6j//6+oVNWvqP//T1dU1U9X//+vqFTVT1f//09XVNX///9/////f////3////9/XrFPp16xT6desU+nXrFPp//iAUb/4gFG/+IBRv/iAUZU1aoqVNWqKlTVqipU1aoq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_487qe")
+
+[node name="PineNeedles" type="Node3D"]
+
+[node name="PineNeedles" type="MeshInstance3D" parent="."]
+mesh = SubResource("ArrayMesh_w02tf")
+skeleton = NodePath("")
