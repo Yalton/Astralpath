@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bk4ex1j8s5pgy"
+path.s3tc="res://.godot/imported/DoverDemon_DoverDemonSkin-Color.jpg-2389c855e3bb280ea2cefca888e54bab.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "01f4a62cf2086cd840cfb1f15cc5120e"
+}
+
+[deps]
+
+source_file="res://Assets/Models/Entities/Mobs/DoverDemon/DoverDemon_DoverDemonSkin-Color.jpg"
+dest_files=["res://.godot/imported/DoverDemon_DoverDemonSkin-Color.jpg-2389c855e3bb280ea2cefca888e54bab.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

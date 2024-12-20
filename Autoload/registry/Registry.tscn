@@ -1,0 +1,27 @@
+[gd_scene load_steps=21 format=3 uid="uid://qbfqk0c32oh"]
+
+[ext_resource type="Script" path="res://Autoload/registry/RegistryScript.gd" id="1_s5kal"]
+[ext_resource type="Resource" uid="uid://b7swd787p84ue" path="res://Assets/Resources/Continents/Africa.tres" id="2_68ivx"]
+[ext_resource type="Script" path="res://Subsystems/InventoryPD/CustomResources/InventoryItemPD.gd" id="2_c6tuu"]
+[ext_resource type="Resource" uid="uid://cupby6uqaftvv" path="res://Subsystems/InventoryPD/Items/Battery.tres" id="2_i0xce"]
+[ext_resource type="Resource" uid="uid://c6rpnmo1y1cw5" path="res://Subsystems/InventoryPD/Items/Dart.tres" id="3_k3umg"]
+[ext_resource type="Resource" uid="uid://bqhbrpnp2tt08" path="res://Subsystems/InventoryPD/Items/FoamBullets.tres" id="4_0ceiu"]
+[ext_resource type="Resource" uid="uid://co4rdkp1m8pe1" path="res://Assets/Resources/Continents/Asia.tres" id="4_8knao"]
+[ext_resource type="Resource" uid="uid://b4j67qdrpmjf" path="res://Assets/Resources/Continents/Europe.tres" id="5_ao5pj"]
+[ext_resource type="Resource" uid="uid://cvupo3p844nh2" path="res://Subsystems/InventoryPD/Items/Cogito_LaserAmmo.tres" id="5_mbpky"]
+[ext_resource type="Resource" uid="uid://thn8wsdl4c4w" path="res://Assets/Resources/Continents/North_America.tres" id="6_vkw7x"]
+[ext_resource type="Resource" uid="uid://txiu5yxexevm" path="res://Subsystems/InventoryPD/Items/Cogito_LaserRifle.tres" id="6_wvrev"]
+[ext_resource type="Resource" uid="uid://cjes2tcjl7gl2" path="res://Assets/Resources/Continents/Oceania.tres" id="7_ef6uu"]
+[ext_resource type="Resource" uid="uid://s2y3u88qdau3" path="res://Subsystems/InventoryPD/Items/Cogito_Pickaxe.tres" id="7_fnve1"]
+[ext_resource type="Resource" uid="uid://lc5uq2e6ldah" path="res://Subsystems/InventoryPD/Items/Cogito_Pistol.tres" id="8_6nlf4"]
+[ext_resource type="Resource" uid="uid://cn1viqn2yaf0h" path="res://Assets/Resources/Continents/South_America.tres" id="8_ax5oc"]
+[ext_resource type="Resource" uid="uid://ckvdkigvwowm5" path="res://Subsystems/InventoryPD/Items/Flashlight.tres" id="9_rmswr"]
+[ext_resource type="Resource" uid="uid://cpqxudfjtjw66" path="res://Subsystems/InventoryPD/Items/HealthPotion.tres" id="10_4subc"]
+[ext_resource type="Resource" uid="uid://d4gdqvqsiiqs5" path="res://Subsystems/InventoryPD/Items/Key.tres" id="11_ypoxh"]
+[ext_resource type="Resource" uid="uid://bbmp3c5v4v7rf" path="res://Assets/Resources/Continents/Antarctica.tres" id="13_uf3uf"]
+[ext_resource type="Script" path="res://Scripts/Resources/Missions/Continent.gd" id="13_v4ydi"]
+
+[node name="Registry" type="Node"]
+script = ExtResource("1_s5kal")
+gameItems = Array[ExtResource("2_c6tuu")]([ExtResource("2_i0xce"), ExtResource("3_k3umg"), ExtResource("4_0ceiu"), ExtResource("5_mbpky"), ExtResource("6_wvrev"), ExtResource("7_fnve1"), ExtResource("8_6nlf4"), ExtResource("9_rmswr"), ExtResource("10_4subc"), ExtResource("11_ypoxh")])
+gameContinents = Array[ExtResource("13_v4ydi")]([ExtResource("2_68ivx"), ExtResource("13_uf3uf"), ExtResource("4_8knao"), ExtResource("5_ao5pj"), ExtResource("6_vkw7x"), ExtResource("7_ef6uu"), ExtResource("8_ax5oc")])

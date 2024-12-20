@@ -12,8 +12,26 @@ config_version=5
 
 config/name="Astralpath"
 config/features=PackedStringArray("4.3", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/image="res://Logo.png"
+config/icon="res://Logo.png"
+
+[autoload]
+
+Audio="*res://addons/quick_audio/./Audio.gd"
+InputHelper="*res://addons/input_helper/input_helper.gd"
+GlobalDamageTypes="*res://Autoload/GlobalDamageTypes.gd"
+DevTools="*res://Autoload/DevTools.gd"
+DebugLogging="*res://Autoload/DebugLogging.gd"
+GlobalEventBus="*res://Autoload/GlobalEventBus.gd"
+GlobalVars="*res://Autoload/GlobalVars.gd"
+Utilities="*res://Autoload/Utilities.gd"
+QuestManager="*res://Subsystems/QuestSystemPD/QuestManager.gd"
+SceneManager="*res://Subsystems/SceneManagement/scene_manager.gd"
 
 [dotnet]
 
 project/assembly_name="Astralpath"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/input_helper/plugin.cfg", "res://addons/quick_audio/plugin.cfg")

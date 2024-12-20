@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://cir5vnhhvdwjm"]
 
 [ext_resource type="Script" path="res://Scripts/Entities/Player/player_kick.gd" id="1_em5rx"]
-[ext_resource type="AnimationLibrary" uid="uid://8re7ui44xmd1" path="res://Assets/Animations/Player/Kick_Animations.res" id="1_t62q3"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Animations/Player/Kick_Animations.res" id="1_t62q3"]
 [ext_resource type="AudioStream" uid="uid://dp2oax12y5as7" path="res://Assets/Audio/kick_sound.ogg" id="2_vv5ce"]
 [ext_resource type="AudioStream" uid="uid://ocm2blyfthyq" path="res://Assets/Audio/Misc/woosh1.ogg" id="3_qk3m5"]
 [ext_resource type="Script" path="res://Scripts/Components/Sound/DetectableSound.gd" id="4_w5hgj"]
@@ -14,9 +14,9 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.1, 0, 0, 0)
 visible = false
 script = ExtResource("1_em5rx")
-damage_area = NodePath("FootMesh/DamageArea")
 kick_sound = ExtResource("2_vv5ce")
 swing_sound = ExtResource("3_qk3m5")
+damage_area = NodePath("FootMesh/DamageArea")
 
 [node name="FootMesh" type="Node3D" parent="."]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.5, 0, 0, 0)
@@ -36,7 +36,6 @@ transform = Transform3D(1, 0, -5.13865e-11, -2.1684e-19, 1, -1.86265e-09, 5.1386
 shape = SubResource("CylinderShape3D_abswg")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
-bus = &"SFX"
 doppler_tracking = 2
 script = ExtResource("4_w5hgj")
 

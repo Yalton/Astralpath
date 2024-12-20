@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://ds5e6x0baohti"]
+
+[ext_resource type="Shader" path="res://breakthrough.gdshader" id="2_k7yfk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lucuq"]
+shader = ExtResource("2_k7yfk")
+shader_parameter/time_scale = 0.577
+shader_parameter/kaleidoscope_segments = 23.784
+shader_parameter/pattern_scale = 0.779
+shader_parameter/color_intensity = 0.735
+shader_parameter/ring_count = 10.0
+shader_parameter/distortion_strength = 0.0
+
+[node name="breakthrough" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_lucuq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10

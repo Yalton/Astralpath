@@ -1,0 +1,129 @@
+[gd_scene load_steps=13 format=4 uid="uid://b0l7bl0jp0rf2"]
+
+[ext_resource type="Shader" path="res://Levels/FractalLevel.gdshader" id="1_jrh8o"]
+[ext_resource type="Shader" path="res://Assets/Shaders/FractalMaterials/mandelbulb.gdshader" id="2_f7t6o"]
+[ext_resource type="Shader" path="res://Assets/Shaders/FractalMaterials/PheonixSet.gdshader" id="3_ooyu1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_848i4"]
+shader = ExtResource("1_jrh8o")
+shader_parameter/sky_color = Color(0.1, 0.2, 0.4, 1)
+shader_parameter/horizon_color = Color(0.2, 0.4, 0.6, 1)
+shader_parameter/glow_color = Color(0.4, 0.6, 0.8, 1)
+shader_parameter/pattern_scale = 3.117
+shader_parameter/pattern_speed = 0.265
+shader_parameter/fractal_iterations = 4.295
+shader_parameter/fractal_lacunarity = 3.218
+shader_parameter/fractal_gain = 1.0
+shader_parameter/horizon_blur = 0.709
+shader_parameter/glow_strength = 0.625
+shader_parameter/pattern_strength = 0.505
+shader_parameter/swirl_speed = 0.521
+shader_parameter/swirl_intensity = 0.5
+shader_parameter/enable_stars = false
+shader_parameter/star_intensity = 0.96
+
+[sub_resource type="Sky" id="Sky_k5xwi"]
+sky_material = SubResource("ShaderMaterial_848i4")
+
+[sub_resource type="Environment" id="Environment_86plu"]
+background_mode = 2
+sky = SubResource("Sky_k5xwi")
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_odewq"]
+auto_exposure_enabled = true
+dof_blur_near_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r1fc1"]
+render_priority = 0
+shader = ExtResource("2_f7t6o")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 0.548
+shader_parameter/displacement_strength = 0.01
+shader_parameter/color1 = Color(0, 0.1, 0.3, 1)
+shader_parameter/color2 = Color(0.2, 0.5, 0.8, 1)
+shader_parameter/color3 = Color(0.8, 0.2, 0.8, 1)
+shader_parameter/color4 = Color(1, 0.4, 0.4, 1)
+shader_parameter/emission_strength = 0.01
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_afpux"]
+material = SubResource("ShaderMaterial_r1fc1")
+size = Vector3(10, 0.185, 10)
+subdivide_width = 10
+subdivide_height = 10
+subdivide_depth = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwdem"]
+render_priority = 0
+shader = ExtResource("3_ooyu1")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 1.255
+shader_parameter/fractal_scale = 0.64
+shader_parameter/displacement_strength = 0.044
+shader_parameter/phoenix_p = -0.349
+shader_parameter/phoenix_q = -0.855
+shader_parameter/color1 = Color(0.7, 0, 0, 1)
+shader_parameter/color2 = Color(1, 0.4, 0, 1)
+shader_parameter/color3 = Color(1, 0.8, 0, 1)
+shader_parameter/color4 = Color(1, 1, 0.6, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3sdmf"]
+_surfaces = [{
+"aabb": AABB(0, 0, -3, 3, 3, 3),
+"format": 34896613377,
+"index_count": 216,
+"index_data": PackedByteArray("AgAAAAEAAQADAAIAAwAEAAIABQACAAQABgAFAAQABAAHAAYABQAIAAkACQACAAUACQAKAAIACgALAAIADAAJAAgACAANAAwADQALAAwADQACAAsACAAOAA8ADwAQAAgADQAIABAADQAQABEAEgANABEAEQATABIADwAOABQAFAAVAA8AFwAWAAkACQAMABcAFQAXABAAEAAPABUABwAEABYAFgAYAAcAFwAZABoAGgAWABcAGwAWAAQABAADABsAHQAbABwAHAAeAB0AFwAdABEAEQAQABcAFwAVABQAFAAZABcACwAdABcAFwAMAAsAHwAdAB4AHgAgAB8ABQAGABoAGgAIAAUAGgAZAAgAGQAUAAgAFAAOAAgAIQAaAAYAGgAhABgAGAAWABoAFgAbAAoACgAJABYAGwAiACMAIwAcABsAGAAhAAYABgAHABgAGwADAAEAAQAiABsACgAbAB0AHQALAAoAEQAdAB8AHwATABEAIwAAAAIAAgAcACMAHAACAA0ADQAeABwADQAgAB4ADQASACAAEgATAB8AHwAgABIAIwAiAAEAAQAAACMA"),
+"name": "metalLight",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("//8AAP//AADW4wAA//8AAP///////wAA1uPW4///AAAoHNbj//8AAAAA/////wAAAAAAAP//AAAoHAAA//8AAAAA//8AAAAAKBz//9bjAADW4///1uMAANbj//8oHAAAKBz//ygcAAD/////AAAAAAAAAAAAAAAAKBwAAAAAAAAoHNbjAAAAANbj1uMAAAAA//8AAAAAAADW4wAAAAAAAAAAAAAoHAAAKBwAACgcAAAoHNbj1uMAACgc1uMoHAAAKBwAANbjAAAAANbjKBwAAAAA1uPW4wAA1uPW49bjAAD//9bj1uMAANbj1uMoHAAA///W4ygcAADW4wAAKBwAAP//AAAoHAAAAAAAANbjAADW4wAA1uMAAP//AADW4wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_j30qx"]
+resource_name = "KSI_scaffolding_Mesh object"
+_surfaces = [{
+"aabb": AABB(0, 0, -3, 3, 3, 3),
+"attribute_data": PackedByteArray("//9Vg+rxVYP//wAA6vFyDhOOcg7/fwAA/39VgxOOVYP/fwAAE47jdP9/VYP//1WD6vHjdOrxcg4TjnIO//8AAP9/VYPrcVWD/38AAOtxcg4AAAAAFA5yDgAAVYMUDlWD/38AAP9/cg7rcQAA63FyDhOOcg4TjgAA6vFyDurxAAD//3IO6vFVg///VYP/f3IO/39VgxOOVYP/f3IO/3/jdOtxcg7rceN063FVgxQO43QUDlWDAADjdBQOcg4AAHIOFA4AAOtxAAATjlWD/39VgxOOcg7/f3IO6vFyDurxAAATjgAA//9yDurxVYP//1WD/39Vg+txcg7/fwAAAAAAABQOcg4UDlWDAABVg+txVYP/f1WD63FVg/9/cg7rcXIOFA5yDhQOAADrcQAAFA5VgwAAVYMAAHIO/3/jdP9/VYPrceN063FVg/9/cg7/f1WD63FyDutxVYMUDnIO63EAABQOAAAUDlWDAAByDgAAVYP/f1WD/38AABOOVYMTjnIO//8AAOrxcg7q8VWD//9VgxQOAAAUDnIOAAAAAAAAcg4UDuN0FA5VgwAA43QAAFWD"),
+"format": 34896613399,
+"index_count": 216,
+"index_data": PackedByteArray("AgAAAAEAAQADAAIAAwAEAAIABQACAAQABgAFAAQABAAHAAYACgAIAAkACQALAAoACQAMAAsADAANAAsADgAJAAgACAAPAA4ADwANAA4ADwALAA0AEgAQABEAEQATABIAFAASABMAFAATABUAFgAUABUAFQAXABYAGgAYABkAGQAbABoAHgAcAB0AHQAfAB4AIQAeACAAIAAiACEAJAAjABwAHAAlACQAKAAmACcAJwApACgAKwApACoAKgAsACsALgArAC0ALQAvAC4AKAAuADAAMAAxACgANAAyADMAMwA1ADQANwA2ADQANAA4ADcAOgA2ADkAOQA7ADoAPgA8AD0APQA/AD4APQBAAD8AQABBAD8AQQBCAD8AQwA9ADwARgBEAEUARQBHAEYARwBIAEkASQBKAEcASABLAEwATABNAEgAUABOAE8ATwBRAFAAVABSAFMAUwBVAFQAVwBUAFYAVgBYAFcAWgBWAFkAWQBbAFoAXgBcAF0AXQBfAF4AXwBdAGAAYABhAF8AYABiAGEAYABjAGIAZgBkAGUAZQBnAGYAagBoAGkAaQBrAGoA"),
+"material": SubResource("ShaderMaterial_uwdem"),
+"name": "metalLight",
+"primitive": 3,
+"uv_scale": Vector4(78.7402, 76.7402, 0, 0),
+"vertex_count": 108,
+"vertex_data": PackedByteArray("//8AAP//AIDW4wAA//8AgP///////wCA1uPW4///AIAoHNbj//8AgAAA/////wCAAAAAAP//AIAoHAAA//8AgAAA//8AAP+/KBz//9bj/78AAP//////v/////////+/1uP//9bj/7/W4///KBz/vygc//8oHP+//////wAA/78AAAAAAAD//ygcAAAAAP//AAD//wAA//8oHNbjAAD///////8AAP//1uPW4wAA/////wAAAAD//9bjAAAAAP//AAAAAAAA//8AAAAAKBz//ygcAAAAAP//KBwAACgc//8oHNbj1uP/vygc///W4/+/KBzW4ygc/78oHP//KBz/vygc1uMAAP+/KBwAACgc/78oHAAAAAD/vygc1uP///+/KBwAAP///78oHAAA1uP/vwAA1uMoHP//AADW49bj//8oHNbjKBz//ygc1uPW4///KBzW4//////W49bj1uP//9bj1uP////////W49bj///W49bjKBz/////1uMoHP//1uPW4wAA//8oHNbjAAD//ygcAAAoHACAAAAAACgcAIAoHNbjKBwAgAAA1uMoHACA1uPW4ygcAIDW4///KBwAgCgc//8oHACA///W4ygcAIDW4wAAKBwAgP//AAAoHACAAAAAAP///78AANbj1uP/vwAA//////+/AAD//wAA/78AANbjKBz/vwAAAAAoHP+/AAAAAAAA/78AAAAA1uP/vwAAAADW4///KBwAANbj//8AANbj1uP//ygc1uPW4///1uPW49bj///W4///1uP//ygc///W4///1uMAANbj/////wAA1uP/////1uPW4///AAAAANbj//8AAAAA/////ygcAADW4///KBwAAP/////W49bj////v9bjAAD///+/1uPW49bj/7/W4wAA1uP/v9bj1uMoHP+/1uP//9bj/7/W4///KBz/v9bjAAAoHP+/1uPW4wAA/7/W4wAAAAD/v///AAD///+//////////7///wAA1uP/v///1uPW4/+//////wAA/7///9bjKBz/v///AAAoHP+///8AAAAA/7/W4wAAAAD//9bjAAAoHP////8AAAAA/////wAAKBz//9bjAADW4///1uMAAP///////wAA1uP/////AAD//////3////9/////f////3////9/////f////3////9///////9/////f////3////9/////f////3////9/////f/9/////f////3////9/////f////3////9/////f////3//P/9//z//f/8//3//P/9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3//P/9//z//f/8//3//P/9/////f////3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_3sdmf")
+
+[node name="FractalLevel" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.189233, 0.981932, 0, -0.981932, 0.189233, 0, 25.8262, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_86plu")
+camera_attributes = SubResource("CameraAttributesPractical_odewq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_afpux")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.90561, 0, 0)
+mesh = SubResource("BoxMesh_afpux")
+
+[node name="object_034" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.73957, 0, 1.66847)
+mesh = SubResource("ArrayMesh_j30qx")
+skeleton = NodePath("")
