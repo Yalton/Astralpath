@@ -72,9 +72,9 @@ Players alternate between a grounded, realistic therapy office setting and surre
 ### Phase 1: Core Systems
 
 - [x] Basic project setup in Godot
-- [ ] First-person controller
-- [ ] Interaction system
-- [ ] Basic level transition system
+- [x] First-person controller
+- [x] Interaction system
+- [x] Basic level transition system
 
 ### Phase 2: First Patient Level
 
