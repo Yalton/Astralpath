@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3 uid="uid://bpyohsw3hep1i"]
+
+[ext_resource type="PackedScene" uid="uid://boeccng4w0lwk" path="res://Prefabs/Entities/Players/therapist_player.tscn" id="1_3xnb3"]
+[ext_resource type="Script" path="res://Scripts/Entities/Player/therapis_player_manager.gd" id="1_vvu3f"]
+[ext_resource type="PackedScene" uid="uid://bf3yfhxdjiybv" path="res://Prefabs/Entities/Players/PlayerShaders.tscn" id="2_2u1co"]
+[ext_resource type="PackedScene" uid="uid://dkie3md1cmsip" path="res://Subsystems/EasyMenus/Scenes/PauseMenu.tscn" id="3_ulhyc"]
+[ext_resource type="PackedScene" uid="uid://bayneqe7dd8qu" path="res://Prefabs/UI/dialogue_control.tscn" id="4_aj65q"]
+
+[node name="Player_Hud" type="Node3D"]
+script = ExtResource("1_vvu3f")
+
+[node name="Player" parent="." node_paths=PackedStringArray("player_shader_controller") instance=ExtResource("1_3xnb3")]
+pause_menu = NodePath("../PauseMenu")
+player_shader_controller = NodePath("../PlayerShaders")
+
+[node name="PlayerShaders" parent="." instance=ExtResource("2_2u1co")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_ulhyc")]
+
+[node name="DialogueControl" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_aj65q")]
+player = NodePath("../Player")

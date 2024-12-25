@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cguj8sty0i5hd"]
+
+[ext_resource type="Script" path="res://Autoload/registry/dialogue_registry.gd" id="1_o64a0"]
+
+[node name="DialogueRegistry" type="Node"]
+script = ExtResource("1_o64a0")
