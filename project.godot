@@ -19,17 +19,18 @@ config/icon="res://Logo.png"
 [autoload]
 
 Audio="*res://addons/quick_audio/./Audio.gd"
-InputHelper="*res://addons/input_helper/input_helper.gd"
-GlobalDamageTypes="*res://Autoload/GlobalDamageTypes.gd"
+DialogueRegistry="*res://Autoload/registry/DialogueRegistry.tscn"
 DevTools="*res://Autoload/DevTools.gd"
 DebugLogging="*res://Autoload/DebugLogging.gd"
-GlobalEventBus="*res://Autoload/GlobalEventBus.gd"
 GlobalVars="*res://Autoload/GlobalVars.gd"
-Utilities="*res://Autoload/Utilities.gd"
+GlobalEventBus="*res://Autoload/GlobalEventBus.gd"
+GlobalDamageTypes="*res://Autoload/GlobalDamageTypes.gd"
+InputHelper="*res://addons/input_helper/input_helper.gd"
+MenuTemplateManager="*res://Subsystems/EasyMenus/Nodes/menu_template_manager.tscn"
 QuestManager="*res://Subsystems/QuestSystemPD/QuestManager.gd"
 SceneManager="*res://Subsystems/SceneManagement/scene_manager.gd"
 Registry="*res://Autoload/registry/Registry.tscn"
-MenuTemplateManager="*res://Subsystems/EasyMenus/Nodes/menu_template_manager.tscn"
+Utilities="*res://Autoload/Utilities.gd"
 
 [display]
 

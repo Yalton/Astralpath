@@ -2,7 +2,8 @@ class_name DialogueResource
 extends Resource
 
 @export var dialogue_lines: Array[DialogueLine] = []
-@export var dialogue_id: String = ""
+@export var NPC_Name: String = ""
+@export var dialogue_id: int = 0
 
 func add_line(npc_text: String, player_response: String = "Next") -> void:
 	dialogue_lines.append(DialogueLine.new(npc_text, player_response))
