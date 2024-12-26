@@ -7,17 +7,20 @@ class_name PlayerShaderController
 var tween: Tween
 
 func _ready():
-	UnderwaterVision.visible = false
+	if UnderwaterVision: 
+		UnderwaterVision.visible = false
 
 # Function to enable the underwater effect
 func enable_underwater_effect():
-	UnderwaterVision.visible = true
-	underwater_effect_active = true
+	if UnderwaterVision: 
+		UnderwaterVision.visible = true
+		underwater_effect_active = true
 
 # Function to disable the underwater effect
 func disable_underwater_effect():
-	UnderwaterVision.visible = false
-	underwater_effect_active = false
+	if UnderwaterVision: 
+		UnderwaterVision.visible = false
+		underwater_effect_active = false
 
 func fade_in_underwater_effect(duration: float = 0.5):
 	if tween:

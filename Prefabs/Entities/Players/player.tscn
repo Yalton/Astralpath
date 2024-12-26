@@ -54,16 +54,14 @@ collision_layer = 4
 collision_mask = 149
 script = ExtResource("1_wkneb")
 inventory_data = ExtResource("2_am07f")
+player_kick_component = NodePath("Neck/Head/Eyes/Camera/PlayerKick")
 slide_sound = ExtResource("13_jr246")
 HEADBOBBLE = 1
 STEP_MAX_SLOPE_DEGREE = 1.0
 fall_damage = 10
 jump_sound = ExtResource("4_r4ggn")
 JUMP_VELOCITY = 10.0
-WALKING_SPEED = 5.0
-SPRINTING_SPEED = 8.0
 swim_speed = 3.0
-player_kick_component = NodePath("Neck/Head/Eyes/Camera/PlayerKick")
 
 [node name="VisibilityAttribute" parent="." instance=ExtResource("6_kao4w")]
 
@@ -156,8 +154,8 @@ debug_shape_custom_color = Color(0.98275, 4.81308e-06, 1.92523e-07, 1)
 
 [node name="PlayerKick" parent="Neck/Head/Eyes/Camera" node_paths=PackedStringArray("PlayerBody") instance=ExtResource("11_y5yho")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.1, 0.205803, -0.596604, -0.360908)
-kick_force = 25.0
 PlayerBody = NodePath("../../../../..")
+kick_force = 25.0
 
 [node name="Wieldables" type="Node3D" parent="Neck/Head"]
 unique_name_in_owner = true

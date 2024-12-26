@@ -52,3 +52,5 @@ layout_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "This is a sample response, again vacate the premises if you are not a dev"
+
+[node name="TextTimer" type="Timer" parent="."]
