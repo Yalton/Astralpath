@@ -1,4 +1,4 @@
-# Mind Healer - Psychological Horror Game
+# Astralpath - Psychological Horror Game
 
 ## Project Overview
 

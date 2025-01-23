@@ -1,0 +1,25 @@
+[gd_scene load_steps=7 format=3 uid="uid://cguj8sty0i5hd"]
+
+[ext_resource type="Script" path="res://Autoload/registry/DialogueRegistry.gd" id="1_3vwmk"]
+[ext_resource type="Script" path="res://Scripts/Resources/DialogueResource.gd" id="2_02u34"]
+[ext_resource type="Script" path="res://Scripts/Resources/DialogueLine.gd" id="3_afjqc"]
+
+[sub_resource type="Resource" id="Resource_uiljb"]
+script = ExtResource("3_afjqc")
+npc_text = "This is a test of the dialogue resource"
+player_response = "Next"
+
+[sub_resource type="Resource" id="Resource_08xmu"]
+script = ExtResource("3_afjqc")
+npc_text = "This is a another test of the dialogue resource"
+player_response = "Next"
+
+[sub_resource type="Resource" id="Resource_tgs5m"]
+script = ExtResource("2_02u34")
+dialogue_lines = Array[ExtResource("3_afjqc")]([SubResource("Resource_uiljb"), SubResource("Resource_08xmu")])
+NPC_Name = "TestNPC"
+dialogue_id = 1
+
+[node name="DialogueRegistry" type="Node"]
+script = ExtResource("1_3vwmk")
+game_dialogues = Array[ExtResource("2_02u34")]([SubResource("Resource_tgs5m")])
