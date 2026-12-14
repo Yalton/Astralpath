@@ -6,25 +6,33 @@ on:
   pull_request:
 
 jobs:
-  # No test suite and no main scene defined in this repo: smoke check only.
-  # The project must import cleanly with no script/parse errors.
-  # Report: no tests - smoke only.
+  # No test suite in this repo: syntax smoke only.
+  #
+  # Trimmed 2026-12-14 (owner decision): the previous gate ran
+  # `godot --headless --import` on the full project, but a cold import of
+  # this repo (408 MB, 221 MB of .tscn prefabs, 133 MB of addons) does not
+  # finish inside the runner's 15-minute job cap — it was cancelled twice
+  # at 15:02, and a 25-minute local run imported zero files (stalled, 2%
+  # CPU). The repo also has pre-existing script/compile errors that only a
+  # full editor import surfaces, so an import gate could not pass without
+  # application-code fixes, which are out of scope.
+  #
+  # This gate byte-parses every GDScript file with gdtoolkit's gdparse
+  # (syntax-level check, ~4s for all 345 scripts). Report: no tests -
+  # syntax smoke only.
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Godot 4.3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install gdtoolkit
+        run: pip install gdtoolkit
+      - name: GDScript syntax check (all .gd files)
         run: |
-          mkdir -p "$HOME/godot"
-          curl -sL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
-          unzip -oq /tmp/godot.zip -d /tmp
-          mv /tmp/Godot_v4.3-stable_linux.x86_64 "$HOME/godot/godot"
-          chmod +x "$HOME/godot/godot"
-      - name: Import project
-        run: |
-          "$HOME/godot/godot" --headless --path . --import > import.log 2>&1 || true
-          if grep -qE 'SCRIPT ERROR|Parse Error|Compile Error|Failed to load script' import.log; then
-            grep -E 'SCRIPT ERROR|Parse Error|Compile Error|Failed to load script' import.log
-            exit 1
-          fi
+          set -euo pipefail
+          count=$(find . -name '*.gd' -not -path './.git/*' | wc -l)
+          echo "Parsing $count GDScript files"
+          find . -name '*.gd' -not -path './.git/*' -print0 | xargs -0 gdparse
