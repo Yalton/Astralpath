@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  # No test suite and no main scene defined in this repo: smoke check only.
+  # The project must import cleanly with no script/parse errors.
+  # Report: no tests - smoke only.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Godot 4.3
+        run: |
+          mkdir -p "$HOME/godot"
+          curl -sL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -oq /tmp/godot.zip -d /tmp
+          mv /tmp/Godot_v4.3-stable_linux.x86_64 "$HOME/godot/godot"
+          chmod +x "$HOME/godot/godot"
+      - name: Import project
+        run: |
+          "$HOME/godot/godot" --headless --path . --import > import.log 2>&1 || true
+          if grep -qE 'SCRIPT ERROR|Parse Error|Compile Error|Failed to load script' import.log; then
+            grep -E 'SCRIPT ERROR|Parse Error|Compile Error|Failed to load script' import.log
+            exit 1
+          fi
